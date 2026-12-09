@@ -78,7 +78,7 @@ export const featured: Project[] = [
     accent: '#DA8FFF',
     glow: ['#BF5AF2', '#FF375F'],
     repo: 'https://github.com/marianamalagon11/analyst-in-the-middle',
-    hasCase: false,
+    hasCase: true,
   },
 ];
 

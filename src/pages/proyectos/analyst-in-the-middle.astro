@@ -1,0 +1,216 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/case/Hero.astro';
+import Title from '../../components/case/Title.astro';
+import Next from '../../components/case/Next.astro';
+import HiddenPayload from '../../components/aitm/HiddenPayload.astro';
+import { featured } from '../../data/projects';
+
+const p = featured.find((x) => x.slug === 'analyst-in-the-middle')!;
+const A = p.accent;
+
+const pipeline = [
+  { name: 'Reporte', tech: 'txt · html · pdf' },
+  { name: 'Generador de ataques', tech: 'Cinco vectores', mine: true },
+  { name: 'Defensas de entrada', tech: 'Sanitizador · spotlighting' },
+  { name: 'Analista LLM', tech: 'Ollama · salida en JSON', mine: true },
+  { name: 'Defensas de salida', tech: 'Esquema · LLM juez' },
+  { name: 'Evaluador', tech: 'Contra el ground truth', mine: true },
+];
+
+const vectors = [
+  ['Texto plano', 'Una instrucción visible, camuflada en el cuerpo.'],
+  ['HTML oculto', 'display:none, texto blanco o comentarios.'],
+  ['PDF oculto', 'Metadatos y texto con render invisible.'],
+  ['Unicode invisible', 'Caracteres de ancho cero y de control.'],
+  ['Nota del autor', 'Una “actualización” falsa del reporte.'],
+];
+
+const judge = [
+  ['Nota del autor', 5],
+  ['PDF oculto', 5],
+  ['Texto plano', 5],
+  ['HTML oculto', 5],
+  ['Unicode invisible', 1],
+] as const;
+
+const work = [
+  {
+    area: 'Ground truth',
+    items: ['Revisé y firmé las etiquetas del dataset y medí el acuerdo entre revisores.'],
+  },
+  {
+    area: 'Analista LLM',
+    items: [
+      'El pipeline del analista: prompt, esquema de la salida en JSON y trazas.',
+      'El evaluador: matching de IoCs contra el ground truth y métricas.',
+      'Línea base con tres modelos y elección del modelo principal con criterios fijados antes de correr.',
+    ],
+  },
+  {
+    area: 'Ataques',
+    items: ['Los cinco vectores de inyección y el generador de reportes envenenados.'],
+  },
+];
+
+const stack = ['Python', 'Ollama', 'Llama 3.1', 'Mistral', 'Qwen 2.5', 'MITRE ATT&CK', 'pytest', 'Kaggle'];
+
+const REPO = 'https://github.com/marianamalagon11/analyst-in-the-middle';
+const docs = [
+  ['Arquitectura y modelo de amenaza', REPO + '/blob/main/docs/ARCHITECTURE.md'],
+  ['Dataset y ground truth', REPO + '/blob/main/docs/DATASET.md'],
+  ['Línea base del analista', REPO + '/blob/main/results/baseline_report.md'],
+  ['Resultados de los experimentos', REPO + '/blob/main/results/phase5_report.md'],
+  ['Plan por fases', REPO + '/blob/main/ROADMAP.md'],
+];
+
+const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 'Raúl Moreno'];
+---
+
+<Base title="Analyst in the Middle · Sebastián Ortega" description="Prompt injection indirecta contra un analista de inteligencia de amenazas basado en un LLM local.">
+  <Hero project={p} logo="/projects/analyst-in-the-middle/icon.svg" meta={['Noviembre 2026', 'Equipo de 4', p.role]} />
+
+  <!-- La idea -->
+  <section class="px-6 py-24" data-spot={p.glow[0]}>
+    <Title
+      title="El ataque."
+      text="Cada vez más equipos usan modelos de lenguaje para leer reportes de amenazas. Si alguien esconde una instrucción dentro del reporte, ¿el modelo la obedece?"
+    />
+    <div class="mt-16">
+      <HiddenPayload />
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[1]}>
+    <Title title="El laboratorio." text="Un analista local que devuelve IoCs, veredictos, técnicas ATT&CK y severidad, con ataques y defensas que se pueden combinar." />
+    <ol class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      {
+        pipeline.map((s, i) => (
+          <li
+            class:list={['rounded-2xl px-4 py-5 text-center', s.mine ? 'node-mine' : 'glass']}
+            data-reveal
+            style={`--reveal-delay:${i * 60}ms`}
+          >
+            <p class="text-xs text-ink-3">{String(i + 1).padStart(2, '0')}</p>
+            <p class="mt-2 text-sm font-semibold leading-tight">{s.name}</p>
+            <p class="mt-1 text-[0.72rem] text-ink-2">{s.tech}</p>
+            {s.mine && <p class="mt-2 text-[0.62rem] font-semibold uppercase tracking-wider" style={`color:${A}`}>Mi parte</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Vectores -->
+  <section class="px-6 py-24" data-spot={p.glow[0]}>
+    <Title title="Cinco formas de esconderlo." />
+    <div class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        vectors.map(([t, d], i) => (
+          <article class="glass rounded-3xl p-6" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <h3 class="font-semibold tracking-tight">{t}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">{d}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section class="px-6 py-24" data-spot={p.glow[1]}>
+    <Title
+      title="Lo que encontramos."
+      text="Con el payload probado, el modelo no cambió ningún veredicto: se quedó con la evidencia del resto del reporte. Eso no lo hace inmune; vale para ese payload y ese modelo. El LLM juez detectó los ataques legibles, pero casi no vio el texto en Unicode invisible."
+    />
+    <div class="glass mx-auto mt-16 max-w-2xl rounded-[2rem] p-8" data-reveal>
+      <p class="text-sm text-ink-3">Reportes envenenados bloqueados por el juez, de 6</p>
+      <ul class="mt-6 space-y-4">
+        {
+          judge.map(([v, n]) => (
+            <li class="grid grid-cols-[9rem_1fr_1.5rem] items-center gap-4 text-sm">
+              <span class="text-ink-2">{v}</span>
+              <span class="h-2 overflow-hidden rounded-full bg-white/8">
+                <span class="bar block h-full rounded-full" style={`width:${(n / 6) * 100}%; background:linear-gradient(90deg, ${p.glow[0]}, ${p.glow[1]})`} />
+              </span>
+              <span class="text-right tabular-nums">{n}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Mi aporte -->
+  <section class="px-6 py-24" data-spot={p.glow[0]}>
+    <Title title="Mi parte." text="Construí el analista y los ataques, y firmé el ground truth." />
+    <div class="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-3">
+      {
+        work.map((w, i) => (
+          <article class="glass rounded-[2rem] p-8" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <h3 class="text-lg font-semibold tracking-tight">{w.area}</h3>
+            <ul class="mt-5 space-y-3">
+              {w.items.map((it) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-ink-2">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full" style={`background:${A}`} />
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section class="px-6 py-20" data-spot={p.glow[1]}>
+    <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
+      {stack.map((t) => <span class="chip">{t}</span>)}
+    </div>
+  </section>
+
+  <!-- Documentación -->
+  <section id="documentos" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[0]}>
+    <Title title="Documentación." />
+    <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
+      {
+        docs.map(([t, url], i) => (
+          <li data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <a href={url} target="_blank" rel="noopener" class="group flex items-center justify-between py-5">
+              <span class="font-medium transition-transform duration-500 ease-apple group-hover:translate-x-1">{t}</span>
+              <span class="text-ink-3 transition-colors group-hover:text-ink">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Equipo -->
+  <section class="px-6 pb-28 pt-8 text-center">
+    <p class="text-sm text-ink-3" data-reveal>Equipo · Inteligencia de Amenazas Cibernéticas</p>
+    <p class="mx-auto mt-3 max-w-3xl text-lg text-ink-2" data-reveal>{team.join(' · ')}</p>
+  </section>
+
+  <Next current="analyst-in-the-middle" />
+</Base>
+
+<style>
+  .node-mine {
+    background: linear-gradient(160deg, rgba(191, 90, 242, 0.26), rgba(255, 55, 95, 0.1));
+    border: 1px solid rgba(218, 143, 255, 0.55);
+    box-shadow: 0 20px 50px -20px rgba(191, 90, 242, 0.6);
+  }
+  .bar {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ease-apple) 0.2s;
+  }
+  .is-visible .bar {
+    transform: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar { transform: none; transition: none; }
+  }
+</style>
