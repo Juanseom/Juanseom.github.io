@@ -1,0 +1,28 @@
+---
+import Ambient from '../Ambient.astro';
+import { featured } from '../../data/projects';
+
+interface Props {
+  current: string;
+}
+const i = featured.findIndex((p) => p.slug === Astro.props.current);
+const next = featured[(i + 1) % featured.length];
+const href = next.hasCase ? `/proyectos/${next.slug}/` : next.repo;
+---
+
+<a
+  href={href}
+  target={next.hasCase ? undefined : '_blank'}
+  rel={next.hasCase ? undefined : 'noopener'}
+  class="group relative isolate block overflow-hidden border-t border-white/8 px-6 py-28 text-center"
+  data-spot={next.glow[0]}
+>
+  <Ambient colors={[next.glow[0], next.glow[1]]} intensity={0.2} />
+  <p class="relative z-10 text-sm text-ink-2">Siguiente</p>
+  <p
+    class="relative z-10 mt-3 text-5xl font-semibold tracking-[-0.05em] transition-transform duration-700 ease-apple group-hover:scale-[1.03] sm:text-7xl"
+    style={`color:${next.accent}`}
+  >
+    {next.name}
+  </p>
+</a>

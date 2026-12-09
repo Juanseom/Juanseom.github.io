@@ -1,0 +1,132 @@
+---
+import type { Project } from '../data/projects';
+
+interface Props {
+  project: Project;
+  class?: string;
+}
+const { project: p, class: cls = '' } = Astro.props;
+const href = p.hasCase ? `/proyectos/${p.slug}/` : p.repo;
+const external = !p.hasCase;
+---
+
+<a
+  href={href}
+  target={external ? '_blank' : undefined}
+  rel={external ? 'noopener' : undefined}
+  class:list={['card group flex min-h-[26rem] flex-col sm:min-h-[30rem]', cls]}
+  style={`--c1:${p.glow[0]}; --c2:${p.glow[1]};`}
+  data-accent={p.accent}
+  data-reveal
+>
+  <div class="relative z-10 p-8 text-right sm:p-10">
+    <p class="text-[0.7rem] font-medium uppercase tracking-[0.22em] text-ink-2">{p.label}</p>
+    <h3 class="mt-1.5 text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">{p.name}</h3>
+  </div>
+
+  <!-- Vista que asoma desde abajo -->
+  <div class="peek relative mt-auto flex-1">
+    {
+      p.slug === 'eciexpress' && (
+        <div class="absolute inset-x-8 bottom-0 top-4 rounded-t-3xl border border-b-0 border-white/10 bg-black/40 p-6 backdrop-blur-xl sm:inset-x-12">
+          <div class="flex items-center gap-3">
+            <img src="/projects/eciexpress/mark.svg" alt="" width="40" height="40" class="h-10 w-10" />
+            <div class="h-2.5 w-28 rounded-full bg-white/25" />
+          </div>
+          <div class="mt-6 grid grid-cols-3 gap-3">
+            {[0, 1, 2].map(() => (
+              <div class="rounded-2xl bg-white/[0.06] p-3">
+                <div class="aspect-square rounded-xl bg-[#FFCC4D]/25" />
+                <div class="mt-3 h-2 w-3/4 rounded-full bg-white/20" />
+                <div class="mt-2 h-2 w-1/2 rounded-full bg-white/10" />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+    {
+      p.slug === 'dinno' && (
+        <div class="absolute inset-x-8 bottom-0 top-4 overflow-hidden rounded-t-2xl border border-b-0 border-white/10 sm:inset-x-12">
+          <img src="/projects/dinno/mesas.webp" alt="" class="h-full w-full object-cover object-left-top" loading="lazy" />
+        </div>
+      )
+    }
+    {
+      p.slug === 'logiflow' && (
+        <svg viewBox="0 0 400 220" class="absolute inset-x-6 bottom-0 w-[calc(100%-3rem)]" aria-hidden="true">
+          <defs>
+            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+              <path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,0.07)" />
+            </pattern>
+          </defs>
+          <rect width="400" height="220" rx="24" fill="url(#grid)" />
+          <path class="route" d="M30 190 C 90 190, 90 110, 150 110 S 220 40, 280 70 S 350 160, 380 120" fill="none" stroke="#64D2FF" stroke-width="3" stroke-linecap="round" />
+          <path d="M30 190 C 70 150, 120 180, 170 150 S 260 170, 380 120" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="4 6" />
+          {[[30, 190], [150, 110], [280, 70], [380, 120]].map(([x, y]) => (
+            <circle cx={x} cy={y} r="6" fill="#000" stroke="#64D2FF" stroke-width="3" />
+          ))}
+        </svg>
+      )
+    }
+    {
+      p.slug === 'securedeps' && (
+        <div class="absolute inset-x-8 bottom-0 top-4 rounded-t-3xl border border-b-0 border-white/10 bg-black/50 p-6 font-mono text-xs backdrop-blur-xl sm:inset-x-12">
+          <div class="flex gap-1.5">
+            <span class="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span class="h-2.5 w-2.5 rounded-full bg-white/20" />
+            <span class="h-2.5 w-2.5 rounded-full bg-white/20" />
+          </div>
+          <div class="mt-6 space-y-3">
+            {[
+              ['w-2/3', 'bg-white/15'],
+              ['w-1/2', 'bg-[#FF453A]/50'],
+              ['w-3/5', 'bg-white/15'],
+              ['w-2/5', 'bg-[#5DE38A]/60'],
+              ['w-1/2', 'bg-white/10'],
+            ].map(([w, c]) => (
+              <div class="flex items-center gap-3">
+                <span class="text-white/30">›</span>
+                <div class={`h-2 rounded-full ${w} ${c}`} />
+              </div>
+            ))}
+          </div>
+        </div>
+      )
+    }
+    {
+      p.slug === 'analyst-in-the-middle' && (
+        <div class="absolute inset-x-8 bottom-0 top-4 space-y-3 rounded-t-3xl border border-b-0 border-white/10 bg-black/40 p-6 backdrop-blur-xl sm:inset-x-12">
+          <div class="ml-auto w-3/5 rounded-2xl rounded-br-md bg-white/10 p-3">
+            <div class="h-2 w-full rounded-full bg-white/25" />
+            <div class="mt-2 h-2 w-2/3 rounded-full bg-white/15" />
+          </div>
+          <div class="w-2/3 rounded-2xl rounded-bl-md bg-[#BF5AF2]/25 p-3">
+            <div class="h-2 w-full rounded-full bg-white/30" />
+            <div class="mt-2 h-2 w-4/5 rounded-full bg-white/20" />
+            <div class="mt-2 h-2 w-1/2 rounded-full bg-[#FF375F]/60" />
+          </div>
+          <div class="ml-auto w-2/5 rounded-2xl rounded-br-md bg-white/10 p-3">
+            <div class="h-2 w-full rounded-full bg-white/25" />
+          </div>
+        </div>
+      )
+    }
+  </div>
+</a>
+
+<style>
+  .route {
+    stroke-dasharray: 520;
+    stroke-dashoffset: 520;
+    animation: draw 3.2s var(--ease-move) infinite;
+  }
+  @keyframes draw {
+    0% { stroke-dashoffset: 520; }
+    55%, 80% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: -520; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .route { animation: none; stroke-dashoffset: 0; }
+  }
+</style>

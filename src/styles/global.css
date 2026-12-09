@@ -149,3 +149,49 @@ body {
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
+
+/* ---------- Luz que sigue al mouse ---------- */
+.spotlight {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-apple);
+  background: radial-gradient(
+    560px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in srgb, var(--spot, #0a84ff) 16%, transparent),
+    transparent 80%
+  );
+}
+.spotlight.is-on { opacity: 1; }
+@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
+  .spotlight { display: none; }
+}
+
+/* ---------- Tarjetas de proyecto ---------- */
+.card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 2.25rem;
+  border: 1px solid var(--glass-edge);
+  box-shadow: var(--glass-sheen), var(--shadow-lift);
+  background:
+    radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--c1) 38%, transparent), transparent 60%),
+    radial-gradient(90% 80% at 0% 100%, color-mix(in srgb, var(--c2) 26%, transparent), transparent 65%),
+    rgba(22, 22, 24, 0.72);
+  transition: transform 0.7s var(--ease-apple), border-color 0.5s var(--ease-apple);
+}
+.card:hover { transform: translateY(-4px) scale(1.008); border-color: color-mix(in srgb, var(--c1) 45%, transparent); }
+.card .peek { transition: transform 0.9s var(--ease-apple); }
+.card:hover .peek { transform: translateY(-10px); }
+
+/* Pestaña tipo marco de ventana para las capturas */
+.frame {
+  border-radius: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.9);
+  overflow: hidden;
+  background: #111;
+}
