@@ -72,14 +72,14 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   <Hero project={p} logo="/projects/dinno/symbol.png" meta={['Septiembre – noviembre 2026', 'Equipo de 5', p.role]} />
 
   <!-- Captura principal -->
-  <section class="px-4 pb-24 sm:px-6" data-spot={p.glow[0]}>
+  <section class="px-4 pb-24 sm:px-6">
     <figure class="frame mx-auto max-w-5xl" data-reveal>
       <img src="/projects/dinno/mesas.webp" alt="Panel web del restaurante con el estado de cada mesa" width="1090" height="684" class="w-full" />
     </figure>
   </section>
 
   <!-- Cómo funciona -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title title="Dile no a la espera." text="Microreservas: apartas una mesa que está libre ahora mismo, no para otro día." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 sm:grid-cols-3">
       {
@@ -95,7 +95,7 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   </section>
 
   <!-- Arquitectura -->
-  <section id="arquitectura" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[1]}>
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
     <Title title="Arquitectura." text="Un monolito modular en NestJS, desplegado en Azure. La app móvil y la web consumen la misma API." />
     <div class="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
       {modules.map((m) => <span class="chip">{m}</span>)}
@@ -113,7 +113,7 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   </section>
 
   <!-- Pantallas -->
-  <section class="px-4 py-24 sm:px-6" data-spot={p.glow[0]}>
+  <section class="px-4 py-24 sm:px-6">
     <Title title="El panel." text="Resumen del periodo y un informe semanal escrito con IA a partir de los datos del restaurante." />
     <div class="mx-auto mt-16 grid max-w-6xl items-center gap-5 lg:grid-cols-2">
       <figure class="frame" data-reveal>
@@ -126,7 +126,7 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   </section>
 
   <!-- Mi aporte -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title title="Mi parte." text="Me encargué de la app móvil y de la identidad visual, y aporté en la web y el backend." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-2">
       {
@@ -148,14 +148,14 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   </section>
 
   <!-- Stack -->
-  <section class="px-6 py-20" data-spot={p.glow[1]}>
+  <section class="px-6 py-20">
     <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
       {stack.map((t) => <span class="chip">{t}</span>)}
     </div>
   </section>
 
   <!-- Documentación -->
-  <section id="documentos" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[0]}>
+  <section id="documentos" class="scroll-mt-20 px-6 py-24">
     <Title title="Documentación." />
     <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
       {

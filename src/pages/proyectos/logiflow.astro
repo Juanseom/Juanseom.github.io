@@ -78,7 +78,7 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
   <Hero project={p} logo="/projects/logiflow/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} />
 
   <!-- Cómo funciona -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
       {
         steps.map((s, i) => (
@@ -93,7 +93,7 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
   </section>
 
   <!-- Flujo -->
-  <section id="arquitectura" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[0]}>
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
     <Title title="El recorrido." text="Del evento de tráfico al celular del conductor, en menos de cuatro segundos." />
     <div class="mt-16" data-reveal>
       <FlowDiagram />
@@ -101,7 +101,7 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
   </section>
 
   <!-- Servicios -->
-  <section class="px-6 py-24" data-spot={p.glow[1]}>
+  <section class="px-6 py-24">
     <Title title="Arquitectura." text="Microservicios en contenedores, desplegados en Azure con Terraform." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
@@ -119,7 +119,7 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
   </section>
 
   <!-- Mi aporte -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title title="Mi parte." text="Trabajé en el core del backend: el API Gateway, los datos y la autenticación." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-2">
       {
@@ -141,14 +141,14 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
   </section>
 
   <!-- Stack -->
-  <section class="px-6 py-20" data-spot={p.glow[1]}>
+  <section class="px-6 py-20">
     <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
       {stack.map((t) => <span class="chip">{t}</span>)}
     </div>
   </section>
 
   <!-- Documentación -->
-  <section id="documentos" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[0]}>
+  <section id="documentos" class="scroll-mt-20 px-6 py-24">
     <Title title="Documentación." />
     <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
       {

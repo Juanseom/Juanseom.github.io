@@ -10,8 +10,8 @@ interface Props {
 const { project: p, logo, meta } = Astro.props;
 ---
 
-<section class="relative isolate overflow-hidden px-6 pb-16 pt-40 text-center" data-spot={p.glow[0]}>
-  <Ambient colors={[p.glow[0], p.glow[1]]} intensity={0.38} top />
+<section class="relative isolate px-6 pb-16 pt-40 text-center">
+  <Ambient colors={[p.glow[0], p.glow[1]]} intensity={0.55} top />
   <div class="relative z-10 mx-auto max-w-4xl">
     <img
       src={logo}

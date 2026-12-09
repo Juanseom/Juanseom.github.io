@@ -53,7 +53,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
       );
       els.forEach((el) => io.observe(el));
 
-      // Luz que sigue al mouse; toma el color de la sección que se está viendo
+      // Luz que sigue al mouse (linterna)
       const spot = document.querySelector<HTMLElement>('.spotlight');
       if (spot && matchMedia('(hover: hover) and (pointer: fine)').matches) {
         let raf = 0;
@@ -70,27 +70,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
           { passive: true },
         );
         document.documentElement.addEventListener('pointerleave', () => spot.classList.remove('is-on'));
-
-        const zones = document.querySelectorAll<HTMLElement>('[data-spot]');
-        const zio = new IntersectionObserver(
-          (entries) => {
-            for (const e of entries) {
-              if (e.isIntersecting) spot.style.setProperty('--spot', (e.target as HTMLElement).dataset.spot!);
-            }
-          },
-          { rootMargin: '-45% 0px -45% 0px' },
-        );
-        zones.forEach((z) => zio.observe(z));
-
-        // Sobre una tarjeta, la luz toma el color de ese proyecto
-        let zoneColor = '';
-        document.querySelectorAll<HTMLElement>('[data-accent]').forEach((card) => {
-          card.addEventListener('pointerenter', () => {
-            zoneColor = spot.style.getPropertyValue('--spot');
-            spot.style.setProperty('--spot', card.dataset.accent!);
-          });
-          card.addEventListener('pointerleave', () => spot.style.setProperty('--spot', zoneColor));
-        });
       }
     </script>
   </body>

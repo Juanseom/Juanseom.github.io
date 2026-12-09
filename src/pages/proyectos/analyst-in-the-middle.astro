@@ -71,7 +71,7 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   <Hero project={p} logo="/projects/analyst-in-the-middle/icon.svg" meta={['Noviembre 2026', 'Equipo de 4', p.role]} />
 
   <!-- La idea -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title
       title="El ataque."
       text="Cada vez más equipos usan modelos de lenguaje para leer reportes de amenazas. Si alguien esconde una instrucción dentro del reporte, ¿el modelo la obedece?"
@@ -82,7 +82,7 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   </section>
 
   <!-- Pipeline -->
-  <section id="arquitectura" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[1]}>
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
     <Title title="El laboratorio." text="Un analista local que devuelve IoCs, veredictos, técnicas ATT&CK y severidad, con ataques y defensas que se pueden combinar." />
     <ol class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-6">
       {
@@ -103,7 +103,7 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   </section>
 
   <!-- Vectores -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title title="Cinco formas de esconderlo." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">
       {
@@ -118,7 +118,7 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   </section>
 
   <!-- Resultado -->
-  <section class="px-6 py-24" data-spot={p.glow[1]}>
+  <section class="px-6 py-24">
     <Title
       title="Lo que encontramos."
       text="Con el payload probado, el modelo no cambió ningún veredicto: se quedó con la evidencia del resto del reporte. Eso no lo hace inmune; vale para ese payload y ese modelo. El LLM juez detectó los ataques legibles, pero casi no vio el texto en Unicode invisible."
@@ -142,7 +142,7 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   </section>
 
   <!-- Mi aporte -->
-  <section class="px-6 py-24" data-spot={p.glow[0]}>
+  <section class="px-6 py-24">
     <Title title="Mi parte." text="Construí el analista y los ataques, y firmé el ground truth." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-3">
       {
@@ -164,14 +164,14 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
   </section>
 
   <!-- Stack -->
-  <section class="px-6 py-20" data-spot={p.glow[1]}>
+  <section class="px-6 py-20">
     <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
       {stack.map((t) => <span class="chip">{t}</span>)}
     </div>
   </section>
 
   <!-- Documentación -->
-  <section id="documentos" class="scroll-mt-20 px-6 py-24" data-spot={p.glow[0]}>
+  <section id="documentos" class="scroll-mt-20 px-6 py-24">
     <Title title="Documentación." />
     <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
       {

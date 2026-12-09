@@ -19,7 +19,34 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: withastro/action@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Build current site
+        run: |
+          npm ci
+          npm run build
+
+      # Primera versión del diseño, publicada en /v1 para comparar
+      - uses: actions/checkout@v4
+        with:
+          ref: diseno-v1
+          path: v1-src
+
+      - name: Build first version into /v1
+        working-directory: v1-src
+        run: |
+          npm ci
+          npm run build
+          mkdir -p ../dist/v1
+          cp -r dist/. ../dist/v1/
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
 
   deploy:
     needs: build
