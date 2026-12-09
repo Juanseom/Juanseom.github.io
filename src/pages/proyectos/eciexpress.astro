@@ -1,0 +1,418 @@
+---
+import Base from '../../layouts/Base.astro';
+import Ambient from '../../components/Ambient.astro';
+import ArchitectureDiagram from '../../components/eciexpress/ArchitectureDiagram.astro';
+import { featured } from '../../data/projects';
+
+const p = featured.find((x) => x.slug === 'eciexpress')!;
+const next = featured[featured.indexOf(p) + 1];
+const ACCENT = '#FFCC4D';
+
+const steps = [
+  { n: '1', title: 'Pide y paga antes de llegar', text: 'El comprador arma su pedido desde la web y paga con su billetera institucional.' },
+  { n: '2', title: 'La tienda lo prepara', text: 'El vendedor recibe el pedido al instante y puede chatear con el comprador en tiempo real.' },
+  { n: '3', title: 'Retira sin hacer fila', text: 'Al quedar listo se genera un código QR (o un código corto) que el vendedor valida al entregar.' },
+];
+
+const saga = [
+  { state: 'Carrito', detail: 'El pedido nace como borrador y products cotiza el precio oficial.' },
+  { state: 'Checkout', detail: 'Se fija el desglose: precio, recargo de hora pico y comisión.' },
+  { state: 'Reserva de stock', detail: 'products aparta las unidades para evitar vender la última dos veces.' },
+  { state: 'Pago retenido', detail: 'financial cobra de la billetera y deja el dinero en escrow.' },
+  { state: 'Confirmado', detail: 'orders confirma solo cuando llegan el pago y la reserva, en cualquier orden.' },
+  { state: 'Listo + QR', detail: 'fulfillment genera el código de retiro de un solo uso.' },
+  { state: 'Entregado', detail: 'El vendedor escanea el QR y el pedido se cierra.' },
+  { state: 'Pago liberado', detail: 'El dinero pasa al negocio solo después de la entrega.' },
+];
+
+const contributions = [
+  {
+    area: 'Microservicio de pedidos (orders-service)',
+    tag: 'Lo creé desde cero',
+    items: [
+      'Persistencia con TypeORM y PostgreSQL: identificadores UUID y montos en centavos para no perder precisión.',
+      'Validación de datos de entrada, guard de autenticación con Firebase a través de identity y filtro global de errores.',
+      'Integración con el bus de eventos usando el patrón outbox y consumidores idempotentes para fulfillment y financial.',
+      'Clientes REST hacia identity y products, y funciones para el vendedor.',
+      'Chat en tiempo real por pedido con WebSockets.',
+      'Pruebas unitarias del dominio.',
+    ],
+  },
+  {
+    area: 'Frontend (React + Vite)',
+    tag: '~70 commits',
+    items: [
+      'Nueva página de inicio completa y barra de búsqueda.',
+      'Banners con subida automática de imágenes a Azure Blob Storage.',
+      'Rediseño de colores de las tiendas y página de stock.',
+      'Interfaz del chat comprador–vendedor.',
+      'Correcciones de calidad reportadas por SonarCloud.',
+    ],
+  },
+  {
+    area: 'Otros servicios',
+    tag: 'Aportes puntuales',
+    items: [
+      'Subida de imágenes y banners en identity-service.',
+      'Verificación de stock y corrección de imágenes del modelo 3D en products-service.',
+    ],
+  },
+];
+
+const decisions = [
+  {
+    id: 'ADR-01',
+    title: 'Microservicios por subdominio',
+    why: 'Equipos trabajando en paralelo, cada uno con su repo y su pipeline.',
+    tradeoff: 'Más complejidad operativa y la necesidad de contratos formales entre servicios.',
+  },
+  {
+    id: 'ADR-07',
+    title: 'Transactional Outbox',
+    why: 'Guardar el cambio y publicar el evento en la misma transacción, aunque el bus se caiga.',
+    tradeoff: 'Una tabla y un proceso extra por servicio, y unos segundos de latencia al publicar.',
+  },
+  {
+    id: 'ADR-08',
+    title: 'Consumidores idempotentes',
+    why: 'El bus entrega cada mensaje al menos una vez, así que reprocesar debe ser seguro.',
+    tradeoff: 'Disciplina en todo el sistema: cada evento lleva su clave de idempotencia.',
+  },
+  {
+    id: 'ADR-09',
+    title: 'orders, único dueño del estado del pedido',
+    why: 'Un solo lugar decide las transiciones; los demás servicios solo publican hechos.',
+    tradeoff: 'orders concentra la complejidad: recibe 11 tipos de eventos distintos.',
+  },
+  {
+    id: 'ADR-12',
+    title: 'Pago en escrow',
+    why: '"Precio visto = precio cobrado", y al negocio se le paga solo tras la entrega.',
+    tradeoff: 'Depende de que el evento de entrega llegue siempre, por eso fulfillment también usa outbox.',
+  },
+  {
+    id: 'ADR-15',
+    title: 'QR como token opaco, no JWT',
+    why: 'Un código de un solo uso que se puede invalidar o regenerar, con alternativa sin cámara.',
+    tradeoff: 'Estado adicional en base de datos y un proceso de expiración programado.',
+  },
+];
+
+const stack = [
+  { group: 'Backend', items: ['NestJS 11', 'TypeScript', 'TypeORM / Prisma', 'Socket.IO'] },
+  { group: 'Frontend', items: ['React', 'Vite', 'Azure Static Web Apps'] },
+  { group: 'Datos y mensajería', items: ['PostgreSQL (Neon)', 'Redis', 'Azure Service Bus', 'Blob Storage'] },
+  { group: 'Nube y calidad', items: ['Azure Container Apps', 'GitHub Actions + OIDC', 'Application Insights', 'SonarCloud'] },
+];
+
+const DOCS_BASE = 'https://github.com/ECIEXPRESSV2/documentation/blob/main/documentos/';
+const docs = [
+  { file: '00_indice_general_eciexpress.pdf', title: 'Índice general', pages: 13 },
+  { file: '01_vision_alcance_y_producto_eciexpress.pdf', title: 'Visión, alcance y producto', pages: 18 },
+  { file: '02_especificacion_de_requerimientos_eciexpress.pdf', title: 'Especificación de requerimientos', pages: 67 },
+  { file: '03_arquitectura_de_software_eciexpress.pdf', title: 'Arquitectura de software', pages: 80, highlight: true },
+  { file: '04_calidad_de_software_y_estrategia_de_validacion_eciexpress.pdf', title: 'Calidad y estrategia de validación', pages: 39 },
+  { file: '06_identidad_visual_sistema_de_diseno_y_experiencia_de_usuario_eciexpress.pdf', title: 'Identidad visual y experiencia de usuario', pages: 32 },
+  { file: '07_observabilidad_y_operacion_eciexpress.pdf', title: 'Observabilidad y operación', pages: 26 },
+  { file: '08_seguridad_de_la_plataforma_eciexpress.pdf', title: 'Seguridad de la plataforma', pages: 11 },
+  { file: '09_negocio_marketing_y_estrategia_de_adopcion_eciexpress.pdf', title: 'Negocio y estrategia de adopción', pages: 27 },
+  { file: '10_gestion_del_proyecto_eciexpress.pdf', title: 'Gestión del proyecto', pages: 10 },
+];
+
+const team = [
+  { name: 'Juan Sebastián Ortega', role: 'Full stack · orders', me: true },
+  { name: 'Elizabeth Correa', role: 'Full stack' },
+  { name: 'Esteban Aguilera', role: 'IA' },
+  { name: 'Sebastián Velásquez', role: 'Backend' },
+  { name: 'Marlio Charry', role: 'Frontend' },
+];
+---
+
+<Base
+  title="ECIEXPRESS — Juan Sebastián Ortega Muñoz"
+  description="Caso de estudio: plataforma de pedidos anticipados con microservicios en Azure, eventos con outbox, pagos en escrow y retiro por QR."
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate flex min-h-[92svh] items-center overflow-hidden px-6 pt-28">
+    <Ambient colors={['#FFB44D', '#FF6A3D', '#FDDF65']} intensity={0.4} top />
+    <div class="relative z-10 mx-auto w-full max-w-6xl">
+      <a href="/#eciexpress" class="text-sm text-ink-2 transition-colors hover:text-ink" data-reveal>← Proyectos</a>
+      <img
+        src="/projects/eciexpress/mark.svg"
+        alt="Logo de ECIEXPRESS"
+        width="88"
+        height="88"
+        class="mt-10 h-20 w-20 drop-shadow-[0_10px_30px_rgba(255,180,77,0.5)]"
+        data-reveal
+      />
+      <h1 class="mt-6 text-7xl font-semibold tracking-[-0.05em] sm:text-9xl" style={`color:${ACCENT}`} data-reveal>
+        ECIEXPRESS
+      </h1>
+      <p class="text-gradient mt-4 text-3xl font-semibold tracking-[-0.03em] sm:text-5xl" data-reveal style="--reveal-delay:80ms">
+        {p.tagline}
+      </p>
+      <p class="mt-8 max-w-2xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">{p.summary}</p>
+
+      <div class="mt-10 flex flex-wrap gap-2" data-reveal style="--reveal-delay:200ms">
+        <span class="chip">🏆 {p.award}</span>
+        <span class="chip">{p.period}</span>
+        <span class="chip">Equipo de 5</span>
+      </div>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--reveal-delay:260ms">
+        <a href="#arquitectura" class="rounded-full px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03]" style={`background:${ACCENT}`}>
+          Ver la arquitectura
+        </a>
+        <a href="#documentos" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">Documentación</a>
+        <a href={p.repo} target="_blank" rel="noopener" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">Código en GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROBLEMA ============ -->
+  <section class="px-6 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>El problema</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        A mediodía, las filas del campus se comen el tiempo entre clases.
+      </h2>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">
+        Cafeterías, restaurantes y papelerías se congestionan en las franjas de alta demanda. ECIEXPRESS cambia el orden:
+        primero pides y pagas, después pasas a recoger.
+      </p>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-3">
+        {
+          steps.map((s, i) => (
+            <div class="glass rounded-3xl p-8" data-reveal style={`--reveal-delay:${i * 100}ms`}>
+              <p class="text-5xl font-semibold tracking-[-0.04em]" style={`color:${ACCENT}`}>{s.n}</p>
+              <h3 class="mt-6 text-xl font-semibold tracking-tight">{s.title}</h3>
+              <p class="mt-2 text-ink-2">{s.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CIFRAS ============ -->
+  <section class="relative isolate overflow-hidden px-6 py-24">
+    <Ambient colors={['#FF6A3D', '#FFB44D']} intensity={0.18} />
+    <div class="relative z-10 mx-auto grid max-w-6xl gap-10 text-center sm:grid-cols-3">
+      {
+        p.stats.map((s, i) => (
+          <div data-reveal style={`--reveal-delay:${i * 100}ms`}>
+            <p class="text-gradient text-7xl font-semibold tracking-[-0.05em] sm:text-8xl">{s.value}</p>
+            <p class="mt-3 text-ink-2">{s.label}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- ============ ARQUITECTURA ============ -->
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Arquitectura</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Microservicios que hablan por eventos.
+      </h2>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">
+        Siete servicios NestJS detrás de un API Gateway propio. Se consultan por REST cuando necesitan una respuesta en el
+        momento y se avisan por eventos en Azure Service Bus para todo lo demás. Cada servicio es dueño de su propia base de
+        datos, y todo corre en Azure Container Apps con despliegue continuo desde GitHub Actions.
+      </p>
+      <div class="mt-14" data-reveal style="--reveal-delay:100ms">
+        <ArchitectureDiagram />
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SAGA ============ -->
+  <section class="px-6 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>La vida de un pedido</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Una compra, cinco servicios y ningún orquestador.
+      </h2>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">
+        El flujo de venta es una saga coreografiada: cada servicio reacciona a los eventos de los demás. El microservicio de
+        pedidos, que fue mi responsabilidad, es el único que decide en qué estado está cada pedido.
+      </p>
+
+      <ol class="relative mt-14 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          saga.map((s, i) => (
+            <li class="glass relative rounded-2xl p-5" data-reveal style={`--reveal-delay:${(i % 4) * 80}ms`}>
+              <div class="flex items-center gap-3">
+                <span
+                  class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-semibold text-black"
+                  style={`background:${ACCENT}`}
+                >
+                  {i + 1}
+                </span>
+                <h3 class="font-semibold tracking-tight">{s.state}</h3>
+              </div>
+              <p class="mt-3 text-sm leading-relaxed text-ink-2">{s.detail}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ MI APORTE ============ -->
+  <section class="relative isolate overflow-hidden px-6 py-28">
+    <Ambient colors={['#FFB44D', '#5E5CE6']} intensity={0.16} />
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Mi aporte</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Full stack, con el corazón del sistema a cargo.
+      </h2>
+
+      <div class="mt-14 grid gap-4 lg:grid-cols-3">
+        {
+          contributions.map((c, i) => (
+            <article
+              class="glass rounded-3xl p-8"
+              data-reveal
+              style={`--reveal-delay:${i * 100}ms`}
+            >
+              <p class="chip !text-xs" style={`color:${ACCENT}`}>{c.tag}</p>
+              <h3 class="mt-5 text-xl font-semibold tracking-tight">{c.area}</h3>
+              <ul class="mt-5 space-y-3">
+                {c.items.map((it) => (
+                  <li class="flex gap-3 text-sm leading-relaxed text-ink-2">
+                    <span class="mt-2 h-1.5 w-1.5 shrink-0 rounded-full" style={`background:${ACCENT}`} />
+                    <span>{it}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DECISIONES ============ -->
+  <section class="px-6 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Decisiones de arquitectura</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Cada decisión, con su porqué y su costo.
+      </h2>
+      <p class="mt-6 max-w-3xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">
+        El equipo documentó 20 decisiones de arquitectura (ADRs). Estas son las que más pesan en el flujo de pedidos.
+      </p>
+
+      <div class="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {
+          decisions.map((d, i) => (
+            <article class="glass flex flex-col rounded-3xl p-7" data-reveal style={`--reveal-delay:${(i % 3) * 90}ms`}>
+              <p class="font-mono text-xs text-ink-3">{d.id}</p>
+              <h3 class="mt-3 text-lg font-semibold tracking-tight">{d.title}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-2">{d.why}</p>
+              <div class="hairline my-5" />
+              <p class="text-xs uppercase tracking-[0.18em] text-ink-3">Costo</p>
+              <p class="mt-1.5 text-sm leading-relaxed text-ink-2">{d.tradeoff}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ STACK ============ -->
+  <section class="px-6 py-24">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Tecnologías</p>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {
+          stack.map((g, i) => (
+            <div class="glass rounded-3xl p-6" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <h3 class="text-sm font-semibold">{g.group}</h3>
+              <div class="mt-4 flex flex-wrap gap-1.5">
+                {g.items.map((t) => <span class="chip !text-xs">{t}</span>)}
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DOCUMENTOS ============ -->
+  <section id="documentos" class="scroll-mt-20 px-6 py-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Documentación</p>
+      <h2 class="mt-3 max-w-4xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Más de 300 páginas, de la visión a la operación.
+      </h2>
+
+      <ul class="mt-14 grid gap-3 sm:grid-cols-2">
+        {
+          docs.map((d, i) => (
+            <li data-reveal style={`--reveal-delay:${(i % 2) * 70}ms`}>
+              <a
+                href={DOCS_BASE + d.file}
+                target="_blank"
+                rel="noopener"
+                class:list={[
+                  'glass group flex items-center justify-between gap-4 rounded-2xl px-6 py-5 transition-transform duration-500 ease-apple hover:-translate-y-0.5',
+                  d.highlight && 'ring-1 ring-[#FFCC4D]/50',
+                ]}
+              >
+                <div>
+                  <p class="font-medium">{d.title}</p>
+                  <p class="mt-1 text-xs text-ink-3">PDF · {d.pages} páginas</p>
+                </div>
+                <span class="text-ink-3 transition-colors group-hover:text-ink">↗</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ EQUIPO ============ -->
+  <section class="px-6 pb-28">
+    <div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium" style={`color:${ACCENT}`} data-reveal>Equipo</p>
+      <div class="mt-8 flex flex-wrap gap-3" data-reveal style="--reveal-delay:80ms">
+        {
+          team.map((t) => (
+            <div class:list={['rounded-2xl px-5 py-3', t.me ? 'node-me' : 'glass']}>
+              <p class="text-sm font-medium">{t.name}</p>
+              <p class="text-xs text-ink-2">{t.role}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SIGUIENTE ============ -->
+  {
+    next && (
+      <a href={`/#${next.slug}`} class="group relative isolate block overflow-hidden border-t border-white/8 px-6 py-24 text-center">
+        <Ambient colors={[next.glow[0], next.glow[1]]} intensity={0.2} />
+        <p class="relative z-10 text-sm text-ink-2">Siguiente proyecto</p>
+        <p
+          class="relative z-10 mt-3 text-5xl font-semibold tracking-[-0.04em] transition-transform duration-700 ease-apple group-hover:scale-[1.03] sm:text-7xl"
+          style={`color:${next.accent}`}
+        >
+          {next.name} →
+        </p>
+      </a>
+    )
+  }
+</Base>
+
+<style>
+  .node-me {
+    background: linear-gradient(160deg, rgba(255, 180, 77, 0.22), rgba(255, 106, 61, 0.12));
+    border: 1px solid rgba(255, 204, 77, 0.55);
+  }
+</style>

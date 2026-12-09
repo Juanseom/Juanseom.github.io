@@ -1,0 +1,35 @@
+---
+const links = [
+  { href: '/#proyectos', label: 'Proyectos' },
+  { href: '/#otros', label: 'Más' },
+  { href: '/#sobre-mi', label: 'Sobre mí' },
+  { href: '/#contacto', label: 'Contacto' },
+];
+---
+
+<header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
+  <nav
+    class="glass flex items-center gap-1 rounded-full py-1.5 pl-4 pr-1.5 text-sm"
+    aria-label="Principal"
+  >
+    <a href="/" class="mr-2 font-semibold tracking-tight text-ink">JS Ortega</a>
+    {
+      links.map((l) => (
+        <a
+          href={l.href}
+          class="hidden rounded-full px-3 py-1.5 text-ink-2 transition-colors duration-300 hover:bg-white/8 hover:text-ink sm:inline-block"
+        >
+          {l.label}
+        </a>
+      ))
+    }
+    <a
+      href="https://www.linkedin.com/in/juansebastianortega"
+      target="_blank"
+      rel="noopener"
+      class="ml-1 rounded-full bg-white px-3.5 py-1.5 font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
+    >
+      LinkedIn
+    </a>
+  </nav>
+</header>

@@ -1,17 +1,164 @@
 ---
 import Base from '../layouts/Base.astro';
+import Ambient from '../components/Ambient.astro';
+import ProjectChapter from '../components/ProjectChapter.astro';
+import { featured, others } from '../data/projects';
+
+const awards = featured.filter((p) => p.award).length;
 ---
 
 <Base>
-  <main class="relative flex min-h-screen items-center justify-center overflow-hidden px-6">
-    <div class="pointer-events-none absolute -left-32 top-10 h-96 w-96 rounded-full bg-blue-500/40 blur-3xl"></div>
-    <div class="pointer-events-none absolute -right-24 bottom-10 h-96 w-96 rounded-full bg-fuchsia-500/30 blur-3xl"></div>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate flex min-h-[100svh] items-center overflow-hidden px-6 pt-24">
+    <Ambient colors={['#0A84FF', '#BF5AF2', '#FF9F0A']} intensity={0.45} top />
 
-    <section class="relative max-w-xl rounded-3xl border border-white/15 bg-white/5 p-10 text-center shadow-2xl backdrop-blur-2xl">
-      <p class="text-sm uppercase tracking-[0.3em] text-neutral-400">Portafolio</p>
-      <h1 class="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">Juan Sebastián Ortega Muñoz</h1>
-      <p class="mt-4 text-lg text-neutral-300">Ingeniero de Sistemas</p>
-      <p class="mt-8 text-sm text-neutral-400">En construcción. Muy pronto.</p>
-    </section>
-  </main>
+    <div class="relative z-10 mx-auto w-full max-w-6xl">
+      <p class="text-sm font-medium text-ink-2" data-reveal>Juan Sebastián Ortega Muñoz · Ingeniero de Sistemas</p>
+
+      <h1
+        class="text-gradient mt-6 max-w-5xl text-[3.25rem] font-semibold leading-[1.02] tracking-[-0.05em] sm:text-8xl"
+        data-reveal
+        style="--reveal-delay:80ms"
+      >
+        Arquitectura, IA y seguridad. Construidas de verdad.
+      </h1>
+
+      <p class="mt-8 max-w-2xl text-xl leading-relaxed text-ink-2" data-reveal style="--reveal-delay:160ms">
+        Diseño y construyo sistemas distribuidos de punta a punta: desde la arquitectura y la documentación hasta el
+        código en producción. Me mueven la automatización, la inteligencia artificial y la ciberseguridad.
+      </p>
+
+      <div class="mt-10 flex flex-wrap gap-3" data-reveal style="--reveal-delay:240ms">
+        <a
+          href="#proyectos"
+          class="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
+        >
+          Ver proyectos
+        </a>
+        <a href="#contacto" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">
+          Contacto
+        </a>
+      </div>
+
+      <div class="mt-20 grid max-w-3xl grid-cols-3 gap-4" data-reveal style="--reveal-delay:320ms">
+        <div>
+          <p class="text-4xl font-semibold tracking-[-0.03em]">{awards}</p>
+          <p class="mt-1 text-sm text-ink-2">proyectos premiados</p>
+        </div>
+        <div>
+          <p class="text-4xl font-semibold tracking-[-0.03em]">16</p>
+          <p class="mt-1 text-sm text-ink-2">microservicios entre ECIEXPRESS y LogiFlow</p>
+        </div>
+        <div>
+          <p class="text-4xl font-semibold tracking-[-0.03em]">B2</p>
+          <p class="mt-1 text-sm text-ink-2">inglés</p>
+        </div>
+      </div>
+    </div>
+
+    <a
+      href="#proyectos"
+      class="absolute bottom-8 left-1/2 z-10 -translate-x-1/2 text-xs text-ink-3 transition-colors hover:text-ink"
+      aria-label="Bajar a proyectos"
+    >
+      <span class="block animate-bounce">↓</span>
+    </a>
+  </section>
+
+  <!-- ============ PROYECTOS ============ -->
+  <div id="proyectos" class="scroll-mt-10">
+    <div class="px-6 pt-24"><div class="mx-auto max-w-6xl">
+      <p class="text-sm font-medium text-ink-2" data-reveal>Proyectos destacados</p>
+      <h2 class="mt-3 max-w-3xl text-4xl font-semibold tracking-[-0.04em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+        Cinco sistemas. Cinco problemas reales.
+      </h2>
+    </div></div>
+    {featured.map((p, i) => <ProjectChapter project={p} index={i} />)}
+  </div>
+
+  <!-- ============ OTROS ============ -->
+  <section id="otros" class="relative isolate scroll-mt-10 overflow-hidden px-6 py-28">
+    <div class="relative z-10 mx-auto max-w-6xl">
+      <p class="text-sm font-medium text-ink-2" data-reveal>Otros proyectos</p>
+      <h2 class="mt-3 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl" data-reveal style="--reveal-delay:80ms">
+        Laboratorios, experimentos y piezas sueltas.
+      </h2>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          others.map((o, i) => (
+            <a
+              href={o.url}
+              target="_blank"
+              rel="noopener"
+              class="glass group flex flex-col rounded-3xl p-7 transition-transform duration-500 ease-apple hover:-translate-y-1"
+              data-reveal
+              style={`--reveal-delay:${(i % 3) * 80}ms`}
+            >
+              <h3 class="text-lg font-semibold tracking-tight">{o.name}</h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-ink-2">{o.description}</p>
+              <div class="mt-5 flex flex-wrap gap-1.5">
+                {o.tags.map((t) => <span class="chip !text-xs">{t}</span>)}
+              </div>
+              <span class="mt-5 text-sm text-ink-3 transition-colors group-hover:text-ink">Ver en GitHub →</span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SOBRE MÍ ============ -->
+  <section id="sobre-mi" class="relative isolate scroll-mt-10 overflow-hidden px-6 py-28">
+    <Ambient colors={['#5E5CE6', '#0A84FF']} intensity={0.22} />
+    <div class="relative z-10 mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr]">
+      <div data-reveal>
+        <p class="text-sm font-medium text-ink-2">Sobre mí</p>
+        <h2 class="mt-3 text-4xl font-semibold tracking-[-0.04em] sm:text-5xl">Me gusta resolver problemas con tecnología.</h2>
+      </div>
+      <div class="space-y-5 text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:100ms">
+        <p>
+          Soy Ingeniero de Sistemas de la Escuela Colombiana de Ingeniería Julio Garavito. Durante la carrera trabajé en
+          equipos que construyeron plataformas completas: microservicios en Azure, apps móviles, pipelines de seguridad y
+          sistemas en tiempo real.
+        </p>
+        <p>
+          Soy perseverante y disciplinado. Disfruto crear cosas, proponer soluciones y documentar bien las decisiones que
+          las sostienen. Hoy busco oportunidades en <span class="text-ink">automatización</span>,
+          <span class="text-ink">inteligencia artificial</span> y <span class="text-ink">ciberseguridad</span>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACTO ============ -->
+  <section id="contacto" class="relative isolate scroll-mt-10 overflow-hidden px-6 py-36 text-center">
+    <Ambient colors={['#FF9F0A', '#BF5AF2']} intensity={0.25} />
+    <div class="relative z-10 mx-auto max-w-3xl">
+      <h2 class="text-gradient text-6xl font-semibold tracking-[-0.05em] sm:text-8xl" data-reveal>Hablemos.</h2>
+      <p class="mt-6 text-lg text-ink-2" data-reveal style="--reveal-delay:80ms">
+        ¿Tienes un proyecto o una vacante en la que pueda aportar? Escríbeme.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-3" data-reveal style="--reveal-delay:160ms">
+        <a
+          href="mailto:juanse.om13@gmail.com"
+          class="rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
+        >
+          juanse.om13@gmail.com
+        </a>
+        <a
+          href="https://www.linkedin.com/in/juansebastianortega"
+          target="_blank"
+          rel="noopener"
+          class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">LinkedIn</a
+        >
+        <a
+          href="https://github.com/Juanseom"
+          target="_blank"
+          rel="noopener"
+          class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">GitHub</a
+        >
+      </div>
+    </div>
+  </section>
 </Base>

@@ -1,0 +1,23 @@
+---
+/** Luz ambiental difusa detrás de una sección: dos o tres manchas de color que flotan lento. */
+interface Props {
+  colors: string[];
+  intensity?: number;
+  /** Para el hero: la luz llega hasta el borde superior */
+  top?: boolean;
+}
+const { colors, intensity = 0.55, top = false } = Astro.props;
+const spots = [
+  'left:-12%; top:-18%; width:58vmax; height:46vmax;',
+  'right:-16%; bottom:-22%; width:62vmax; height:50vmax;',
+  'left:30%; top:30%; width:34vmax; height:28vmax;',
+];
+---
+
+<div class:list={['ambient', top && 'ambient--top']} aria-hidden="true">
+  {
+    colors.slice(0, 3).map((c, i) => (
+      <span style={`${spots[i]} background:${c}; opacity:${i === 2 ? intensity * 0.6 : intensity};`} />
+    ))
+  }
+</div>
