@@ -53,7 +53,7 @@ export const featured: Project[] = [
     accent: '#64D2FF',
     glow: ['#0A84FF', '#30D5C8'],
     repo: 'https://github.com/Logiflow-Gavilanes-ECI',
-    hasCase: false,
+    hasCase: true,
   },
   {
     slug: 'securedeps',

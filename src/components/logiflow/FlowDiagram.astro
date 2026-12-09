@@ -1,0 +1,85 @@
+---
+/** Flujo de re-optimización de LogiFlow: de un evento de tráfico a la ruta nueva en el celular del conductor. */
+const steps = [
+  { name: 'Evento de tráfico', tech: 'Webhook externo' },
+  { name: 'Automatización', tech: 'n8n' },
+  { name: 'API Gateway', tech: 'NestJS · JWT', mine: true },
+  { name: 'Optimizador', tech: 'gRPC' },
+  { name: 'Motor VRP', tech: 'VROOM + predictor de tráfico' },
+  { name: 'Rutas activas', tech: 'Redis' },
+  { name: 'Tiempo real', tech: 'Socket.IO' },
+];
+const ends = [
+  { name: 'Despachador', tech: 'Mapa en vivo · web' },
+  { name: 'Conductor', tech: 'App Android · push' },
+];
+---
+
+<div class="flow mx-auto flex max-w-6xl flex-col items-center gap-0 lg:flex-row lg:items-stretch lg:justify-center">
+  {
+    steps.map((s, i) => (
+      <>
+        <div class:list={['node w-56 rounded-2xl px-4 py-4 text-center lg:w-36', s.mine ? 'node-mine' : 'glass']}>
+          <p class="text-sm font-semibold leading-tight">{s.name}</p>
+          <p class="mt-1 text-[0.72rem] leading-snug text-ink-2">{s.tech}</p>
+          {s.mine && <p class="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#64D2FF]">Mi parte</p>}
+        </div>
+        <div class="link" aria-hidden="true"><i style={`animation-delay:${i * 0.18}s`} /></div>
+      </>
+    ))
+  }
+  <div class="flex flex-col gap-2 sm:flex-row lg:flex-col">
+    {
+      ends.map((e) => (
+        <div class="node glass w-56 rounded-2xl px-4 py-3 text-center sm:w-44 lg:w-40">
+          <p class="text-sm font-semibold">{e.name}</p>
+          <p class="mt-1 text-[0.72rem] text-ink-2">{e.tech}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .node-mine {
+    background: linear-gradient(160deg, rgba(10, 132, 255, 0.28), rgba(48, 213, 200, 0.12));
+    border: 1px solid rgba(100, 210, 255, 0.55);
+    box-shadow: 0 20px 50px -20px rgba(10, 132, 255, 0.7);
+  }
+  .link {
+    position: relative;
+    width: 2px;
+    height: 1.75rem;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+    flex-shrink: 0;
+  }
+  .link i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, #64d2ff, transparent);
+    animation: pulse-v 1.6s var(--ease-move) infinite;
+  }
+  @media (min-width: 1024px) {
+    .link {
+      width: 1.25rem;
+      height: 2px;
+      align-self: center;
+    }
+    .link i {
+      background: linear-gradient(90deg, transparent, #64d2ff, transparent);
+      animation-name: pulse-h;
+    }
+  }
+  @keyframes pulse-v {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+  @keyframes pulse-h {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link i { animation: none; display: none; }
+  }
+</style>
