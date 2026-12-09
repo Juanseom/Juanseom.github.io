@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://juanseom.github.io',
+  base: '/v1',
   vite: {
     plugins: [tailwindcss()],
   },

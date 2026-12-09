@@ -7,7 +7,7 @@ interface Props {
   index: number;
 }
 const { project: p, index } = Astro.props;
-const href = `/proyectos/${p.slug}/`;
+const href = `/v1/proyectos/${p.slug}/`;
 const number = String(index + 1).padStart(2, '0');
 ---
 

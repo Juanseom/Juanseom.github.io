@@ -29,7 +29,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#000000" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/v1/favicon.svg" type="image/svg+xml" />
     <script is:inline>document.documentElement.classList.remove('no-js');</script>
   </head>
   <body class="min-h-screen bg-base text-ink">
