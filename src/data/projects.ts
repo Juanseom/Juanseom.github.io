@@ -66,7 +66,7 @@ export const featured: Project[] = [
     accent: '#5DE38A',
     glow: ['#30D158', '#0A84FF'],
     repo: 'https://github.com/Eliza-05/SecureDeps',
-    hasCase: false,
+    hasCase: true,
   },
   {
     slug: 'analyst-in-the-middle',

@@ -1,0 +1,90 @@
+---
+/** Pipeline de SecureDeps: una pista principal en secuencia y una pista de seguridad en paralelo. */
+const main = [
+  { name: 'Escaneo SCA', tech: 'Trivy · JSON, SARIF y SBOM', mine: true },
+  { name: 'Remediación', tech: 'Actualiza versiones y abre el PR' },
+  { name: 'Validación', tech: 'Tests + Security Gate' },
+  { name: 'Métricas', tech: 'MTTR en el dashboard' },
+];
+const parallel = [
+  { name: 'Secretos', tech: 'Gitleaks · TruffleHog' },
+  { name: 'Análisis estático', tech: 'Bandit · Semgrep' },
+];
+---
+
+<div class="mx-auto max-w-5xl">
+  <div class="glass mx-auto w-fit rounded-full px-5 py-2 text-sm">Push o pull request a main</div>
+
+  <div class="mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr]">
+    <!-- Pista principal -->
+    <div class="rounded-[2rem] border border-white/8 bg-white/[0.02] p-5">
+      <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">En secuencia</p>
+      <div class="flex flex-col items-stretch">
+        {
+          main.map((s, i) => (
+            <>
+              <div class:list={['rounded-2xl px-5 py-4', s.mine ? 'node-mine' : 'glass']}>
+                <div class="flex items-baseline justify-between gap-3">
+                  <p class="font-semibold">{s.name}</p>
+                  {s.mine && <p class="text-[0.62rem] font-semibold uppercase tracking-wider text-[#5DE38A]">Mi parte</p>}
+                </div>
+                <p class="mt-1 text-sm text-ink-2">{s.tech}</p>
+              </div>
+              {i < main.length - 1 && <div class="link" aria-hidden="true"><i /></div>}
+            </>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Pista paralela -->
+    <div class="flex flex-col gap-6">
+      <div class="rounded-[2rem] border border-white/8 bg-white/[0.02] p-5">
+        <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">En paralelo</p>
+        <div class="space-y-3">
+          {
+            parallel.map((s) => (
+              <div class="glass rounded-2xl px-5 py-4">
+                <p class="font-semibold">{s.name}</p>
+                <p class="mt-1 text-sm text-ink-2">{s.tech}</p>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div class="rounded-[2rem] border border-dashed border-white/12 p-5">
+        <p class="font-semibold">Pestaña Security de GitHub</p>
+        <p class="mt-1 text-sm text-ink-2">Todos los hallazgos llegan aquí en formato SARIF.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .node-mine {
+    background: linear-gradient(160deg, rgba(48, 209, 88, 0.24), rgba(10, 132, 255, 0.1));
+    border: 1px solid rgba(93, 227, 138, 0.55);
+    box-shadow: 0 20px 50px -20px rgba(48, 209, 88, 0.6);
+  }
+  .link {
+    position: relative;
+    width: 2px;
+    height: 1.5rem;
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.14);
+    overflow: hidden;
+  }
+  .link i {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent, #5de38a, transparent);
+    animation: down 1.6s var(--ease-move) infinite;
+  }
+  @keyframes down {
+    from { transform: translateY(-100%); }
+    to { transform: translateY(100%); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .link i { display: none; }
+  }
+</style>
