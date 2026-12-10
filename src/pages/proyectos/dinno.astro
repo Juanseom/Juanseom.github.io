@@ -5,6 +5,7 @@ import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import ArchitectureDiagram from '../../components/dinno/ArchitectureDiagram.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'dinno')!;
@@ -66,11 +67,25 @@ const docs = [
   ['Documentación de seguridad', 'https://github.com/DiNNo-team/backend/tree/main/docs/seguridad'],
 ];
 
+const DEMO = '/projects/dinno/demo';
+const phoneScenes = [
+  { file: 'mesas', title: 'Mesas libres, ahora mismo.', text: 'El mapa muestra dónde hay mesa.' },
+  { file: 'reserva', title: 'Reservada en un toque.', text: 'Con un tiempo para llegar y tu QR.' },
+];
+const syncScenes = [
+  { file: 'llega', title: 'La reserva llega al instante.', text: 'El restaurante la ve en su panel apenas el comensal reserva.' },
+  { file: 'checkin', title: 'Check-in en un segundo.', text: 'Con el QR o con el código de seis letras.' },
+];
+const panelScenes = [
+  { file: 'demanda', title: 'Entiende tu demanda.', text: 'Reservas, comensales y check-ins por día.' },
+  { file: 'ia', title: 'Recomendaciones con IA.', text: 'Un informe semanal con qué hacer.' },
+];
+
 const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'Santiago Carmona', 'Sergio Idarraga'];
 ---
 
 <Base title="DiNNo · Sebastián Ortega" description="Reservas de mesas en tiempo real para restaurantes de Bogotá.">
-  <Hero project={p} logo="/projects/dinno/symbol.png" meta={['Septiembre – noviembre 2026', 'Equipo de 5', p.role]} />
+  <Hero project={p} logo="/projects/dinno/symbol.png" meta={['Septiembre – noviembre 2026', 'Equipo de 5', p.role]} demo />
 
   <!-- Captura principal -->
   <section class="px-4 pb-24 sm:px-6">
@@ -97,24 +112,79 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
     </div>
   </section>
 
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text="De la app del comensal al panel del restaurante." />
+
+    <!-- Comensal: dos teléfonos -->
+    <div class="mx-auto mt-16 grid max-w-3xl grid-cols-2 gap-6 sm:gap-12">
+      {
+        phoneScenes.map((s, i) => (
+          <figure class="text-center" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+            <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={456} height={956} label={s.title} class="mx-auto max-w-[17rem]" />
+            <figcaption class="mt-6 text-lg font-semibold tracking-tight sm:text-2xl">{s.title}</figcaption>
+            <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+          </figure>
+        ))
+      }
+    </div>
+
+    <!-- Comensal y restaurante a la vez -->
+    {
+      syncScenes.map((s) => (
+        <figure class="mx-auto mt-28 max-w-6xl" data-reveal>
+          <figcaption class="mb-8 text-center">
+            <p class="text-2xl font-semibold tracking-tight sm:text-4xl">{s.title}</p>
+            <p class="mt-2 text-ink-2">{s.text}</p>
+          </figcaption>
+          <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={1296} height={672} label={s.title} />
+        </figure>
+      ))
+    }
+
+    <!-- Panel del restaurante -->
+    <div class="mx-auto mt-28 grid max-w-6xl gap-12 lg:grid-cols-2 lg:gap-8">
+      {
+        panelScenes.map((s, i) => (
+          <figure data-reveal style={`--reveal-delay:${i * 120}ms`}>
+            <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={1200} height={706} label={s.title} />
+            <figcaption class="mt-6 text-center">
+              <p class="text-xl font-semibold tracking-tight sm:text-2xl">{s.title}</p>
+              <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+
+    <div class="mt-20 text-center" data-reveal>
+      <button type="button" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]" data-open-video>
+        Ver el video completo
+      </button>
+    </div>
+
+    <dialog class="video-dialog" data-video-dialog>
+      <div class="relative">
+        <button type="button" class="absolute -top-12 right-0 rounded-full bg-white/10 px-4 py-2 text-sm text-ink" data-close-video>Cerrar</button>
+        <video
+          src={`${DEMO}/completo.mp4`}
+          poster={`${DEMO}/completo.webp`}
+          controls
+          playsinline
+          preload="none"
+          width="1280"
+          height="720"
+          class="w-full rounded-2xl"
+        ></video>
+      </div>
+    </dialog>
+  </section>
+
   <!-- Arquitectura -->
   <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
     <Title title="Arquitectura." text="Un monolito modular en NestJS, desplegado en Azure. La app móvil y la web consumen la misma API." />
     <div class="mt-16" data-reveal>
       <ArchitectureDiagram />
-    </div>
-  </section>
-
-  <!-- Pantallas -->
-  <section class="px-4 py-24 sm:px-6">
-    <Title title="El panel." text="Resumen del periodo y un informe semanal escrito con IA a partir de los datos del restaurante." />
-    <div class="mx-auto mt-16 grid max-w-6xl items-center gap-5 lg:grid-cols-2">
-      <figure class="frame" data-reveal>
-        <img src="/projects/dinno/resumen.webp" alt="Resumen de reservas y comensales del restaurante" width="1280" height="780" loading="lazy" class="w-full" />
-      </figure>
-      <figure class="frame" data-reveal style="--reveal-delay:120ms">
-        <img src="/projects/dinno/informe-ia.webp" alt="Informe semanal generado con IA" width="1440" height="900" loading="lazy" class="w-full" />
-      </figure>
     </div>
   </section>
 
@@ -172,3 +242,38 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
 
   <Next current="dinno" />
 </Base>
+
+<style>
+  .video-dialog {
+    width: min(92vw, 1100px);
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .video-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+</style>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-video-dialog]');
+  const video = dialog?.querySelector('video');
+  document.querySelector('[data-open-video]')?.addEventListener('click', () => {
+    dialog?.showModal();
+    video?.play().catch(() => {});
+  });
+  const close = () => {
+    video?.pause();
+    dialog?.close();
+  };
+  dialog?.querySelector('[data-close-video]')?.addEventListener('click', close);
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) close();
+  });
+  dialog?.addEventListener('close', () => video?.pause());
+</script>

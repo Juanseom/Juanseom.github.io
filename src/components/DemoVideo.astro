@@ -1,0 +1,53 @@
+---
+/**
+ * Clip corto de demo: sin sonido, en bucle y solo se reproduce mientras está en pantalla.
+ * Los clips vienen recortados sobre negro, así que se funden con el fondo de la página.
+ */
+interface Props {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+  label: string;
+  class?: string;
+}
+const { src, poster, width, height, label, class: cls = '' } = Astro.props;
+---
+
+<video
+  class:list={['demo-video block h-auto w-full', cls]}
+  src={src}
+  poster={poster}
+  width={width}
+  height={height}
+  muted
+  loop
+  playsinline
+  preload="none"
+  aria-label={label}
+  data-demo
+></video>
+
+<script>
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const videos = document.querySelectorAll<HTMLVideoElement>('video[data-demo]');
+  if (reduced) {
+    videos.forEach((v) => (v.controls = true));
+  } else {
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          const v = e.target as HTMLVideoElement;
+          if (e.isIntersecting) {
+            v.preload = 'auto';
+            v.play().catch(() => {});
+          } else {
+            v.pause();
+          }
+        }
+      },
+      { threshold: 0.35 },
+    );
+    videos.forEach((v) => io.observe(v));
+  }
+</script>
