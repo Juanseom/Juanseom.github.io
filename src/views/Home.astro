@@ -9,7 +9,8 @@ const lang = getLang(Astro.url);
 const t = useT(Astro.url);
 const others = getOthers(lang);
 const [eci, dinno, logiflow, securedeps, analyst] = getFeatured(lang);
-const CV = '/cv/JuanSebastianOrtega-CV.pdf';
+const CV = lang === 'en' ? '/cv/JuanSebastianOrtega-Resume.pdf' : '/cv/JuanSebastianOrtega-CV.pdf';
+const CV_NAME = lang === 'en' ? 'JuanSebastianOrtega-Resume.pdf' : 'JuanSebastianOrtega-CV.pdf';
 ---
 
 <Base>
@@ -111,7 +112,7 @@ const CV = '/cv/JuanSebastianOrtega-CV.pdf';
         <div class="mt-10 flex flex-wrap justify-center gap-3 lg:justify-start" data-reveal style="--reveal-delay:140ms">
           <a
             href={CV}
-            download="JuanSebastianOrtega-CV.pdf"
+            download={CV_NAME}
             class="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
           >
             <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
@@ -123,7 +124,6 @@ const CV = '/cv/JuanSebastianOrtega-CV.pdf';
             {t('Ver en el navegador', 'Open in browser')}
           </a>
         </div>
-        {lang === 'en' && <p class="mt-4 text-sm text-ink-3" data-reveal>The résumé is in Spanish.</p>}
       </div>
     </div>
   </section>
@@ -148,7 +148,7 @@ const CV = '/cv/JuanSebastianOrtega-CV.pdf';
         >
         <a
           href={CV}
-          download="JuanSebastianOrtega-CV.pdf"
+          download={CV_NAME}
           class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">{t('Hoja de vida', 'Résumé')}</a
         >
       </div>
