@@ -5,6 +5,9 @@ import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import ArchitectureDiagram from '../../components/eciexpress/ArchitectureDiagram.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import FullVideo from '../../components/FullVideo.astro';
+import BrowserWindow from '../../components/BrowserWindow.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'eciexpress')!;
@@ -81,11 +84,24 @@ const docs = [
   ['Índice general', '00_indice_general_eciexpress.pdf'],
 ];
 
+const DEMO = '/projects/eciexpress/demo';
+const URL = 'witty-island-0c057430f.7.azurestaticapps.net';
+const scenes = [
+  { n: '01', file: 'mapa', w: 1280, h: 1010, title: 'Elige la tienda en el mapa.', text: 'Las tiendas del campus, con su ubicación.' },
+  { n: '02', file: 'modelo3d', w: 1280, h: 924, title: 'Mira el producto en 3D.', text: 'Algunos productos tienen modelo 3D.' },
+  { n: '03', file: 'recarga', w: 760, h: 1132, title: 'Recarga la billetera.', text: 'Con Nequi, PSE, tarjeta u otros medios.', portrait: true },
+  { n: '04', file: 'pago', w: 760, h: 1130, title: 'Paga con tu saldo.', text: 'Revisas la factura y eliges cuándo recoger.', portrait: true },
+  { n: '05', file: 'chat', w: 1280, h: 696, title: 'Habla con la tienda.', text: 'Cada pedido tiene su propio chat.', mine: true },
+  { n: '06', file: 'qr', w: 1280, h: 684, title: 'Recoge con tu QR.', text: 'Cuando el pedido está listo, muestras el código.' },
+  { n: '07', file: 'entrega', w: 1280, h: 736, title: 'La tienda lo entrega.', text: 'El vendedor escanea el QR y confirma la entrega.' },
+];
+const rows = [[scenes[0], scenes[1]], [scenes[2], scenes[3]], [scenes[4]], [scenes[5], scenes[6]]];
+
 const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Esteban Aguilera', 'Sebastián Velásquez', 'Marlio Charry'];
 ---
 
 <Base title="ECIEXPRESS · Sebastián Ortega" description="Pedidos y pagos anticipados para las tiendas de la Escuela Colombiana de Ingeniería.">
-  <Hero project={p} logo="/projects/eciexpress/mark.svg" meta={['Junio – julio 2026', 'Equipo de 5', p.role]} />
+  <Hero project={p} logo="/projects/eciexpress/mark.svg" meta={['Junio – julio 2026', 'Equipo de 5', p.role]} demo />
 
   <Problem project={p} />
 
@@ -102,6 +118,37 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Esteban Aguilera', 
         ))
       }
     </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text="Un pedido de principio a fin: de elegir la tienda a recibirlo." />
+
+    <div class="mx-auto mt-16 max-w-5xl space-y-24">
+      {
+        rows.map((row) => (
+          <div class:list={['grid items-end gap-12 lg:gap-6', row.length === 2 && 'lg:grid-cols-2']}>
+            {row.map((s) => (
+              <figure data-reveal class:list={[s.portrait && 'mx-auto w-full max-w-sm']}>
+                <figcaption class="mb-6 text-center">
+                  <p class="text-xs font-medium" style={`color:${A}`}>
+                    {s.n}
+                    {s.mine && <span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">Mi parte</span>}
+                  </p>
+                  <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{s.title}</p>
+                  <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+                </figcaption>
+                <BrowserWindow url={URL}>
+                  <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={s.w} height={s.h} label={s.title} />
+                </BrowserWindow>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={726} />
   </section>
 
   <!-- Arquitectura -->
