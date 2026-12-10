@@ -6,6 +6,9 @@ import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import FlowDiagram from '../../components/logiflow/FlowDiagram.astro';
 import DeploymentDiagram from '../../components/logiflow/DeploymentDiagram.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import FullVideo from '../../components/FullVideo.astro';
+import BrowserWindow from '../../components/BrowserWindow.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'logiflow')!;
@@ -73,11 +76,23 @@ const docs = [
   ['Repositorio del frontend', 'https://github.com/Logiflow-Gavilanes-ECI/logiflow-front'],
 ];
 
+const DEMO = '/projects/logiflow/demo';
+const WEB = 'logiflowapp.z13.web.core.windows.net/home';
+const wide = [
+  { n: '01', file: 'vivo', url: WEB, h: 670, title: 'La flota, en vivo.', text: 'Cada vehículo envía su posición y aparece en el panel del despachador.' },
+  { n: '02', file: 'n8n', url: 'localhost:5678/workflow/logiflow-traffic-event-trigger', h: 684, title: 'Llega un evento de tráfico.', text: 'n8n lo recibe, evalúa el riesgo y se lo envía al API Gateway con su token.', mine: true },
+  { n: '03', file: 'ruta', url: WEB, h: 670, title: 'Se recalculan las rutas.', text: 'El panel recibe la ruta nueva de cada vehículo, con sus paradas.' },
+];
+const phones = [
+  { n: '04', file: 'aviso', title: 'El conductor la recibe.', text: 'Una notificación con las paradas de su ruta.' },
+  { n: '05', file: 'entregas', title: 'Y marca cada entrega.', text: 'Llegada, entrega y siguiente parada.' },
+];
+
 const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza', 'Elizabeth Correa'];
 ---
 
 <Base title="LogiFlow · Sebastián Ortega" description="Ruteo dinámico de flotas en tiempo real para Bogotá.">
-  <Hero project={p} logo="/projects/logiflow/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} />
+  <Hero project={p} logo="/projects/logiflow/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} demo />
 
   <Problem project={p} />
 
@@ -94,6 +109,48 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
         ))
       }
     </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text="Del panel del despachador al celular del conductor." />
+
+    <div class="mx-auto mt-16 max-w-5xl space-y-24">
+      {
+        wide.map((s) => (
+          <figure data-reveal>
+            <figcaption class="mb-6 text-center">
+              <p class="text-xs font-medium" style={`color:${A}`}>
+                {s.n}
+                {s.mine && <span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">Mi parte</span>}
+              </p>
+              <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{s.title}</p>
+              <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+            </figcaption>
+            <BrowserWindow url={s.url}>
+              <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={1280} height={s.h} label={s.title} />
+            </BrowserWindow>
+          </figure>
+        ))
+      }
+
+      <div class="mx-auto grid max-w-3xl grid-cols-2 gap-6 sm:gap-12">
+        {
+          phones.map((s, i) => (
+            <figure class="text-center" data-reveal style={`--reveal-delay:${i * 120}ms`}>
+              <p class="mb-2 text-xs font-medium" style={`color:${A}`}>{s.n}</p>
+              <p class="text-lg font-semibold tracking-tight sm:text-2xl">{s.title}</p>
+              <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+              <div class="mx-auto mt-6 max-w-[16rem] overflow-hidden rounded-[2.2rem] border-[6px] border-[#1d1d1f] bg-black shadow-[0_40px_90px_-40px_rgba(0,0,0,0.9)]">
+                <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={600} height={1340} label={s.title} />
+              </div>
+            </figure>
+          ))
+        }
+      </div>
+    </div>
+
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={718} />
   </section>
 
   <!-- Flujo -->

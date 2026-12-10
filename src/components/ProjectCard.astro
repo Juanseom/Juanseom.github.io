@@ -156,19 +156,48 @@ for (let y = 0; y < 21; y++)
     }
     {
       p.slug === 'logiflow' && (
-        <svg viewBox="0 0 400 220" class="absolute inset-x-6 bottom-0 w-[calc(100%-3rem)]" aria-hidden="true">
-          <defs>
-            <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
-              <path d="M24 0H0V24" fill="none" stroke="rgba(255,255,255,0.07)" />
-            </pattern>
-          </defs>
-          <rect width="400" height="220" rx="24" fill="url(#grid)" />
-          <path class="route" d="M30 190 C 90 190, 90 110, 150 110 S 220 40, 280 70 S 350 160, 380 120" fill="none" stroke="#64D2FF" stroke-width="3" stroke-linecap="round" />
-          <path d="M30 190 C 70 150, 120 180, 170 150 S 260 170, 380 120" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="2" stroke-dasharray="4 6" />
-          {[[30, 190], [150, 110], [280, 70], [380, 120]].map(([x, y]) => (
-            <circle cx={x} cy={y} r="6" fill="#000" stroke="#64D2FF" stroke-width="3" />
-          ))}
-        </svg>
+        <div class="absolute inset-0">
+          {/* Panel del despachador (esquema) */}
+          <div class="absolute bottom-0 left-6 right-16 top-4 flex flex-col overflow-hidden rounded-t-3xl border border-b-0 border-white/10 bg-[#0a0f1c]/80 backdrop-blur-xl sm:left-8 sm:right-24">
+            <div class="flex items-center gap-2 border-b border-white/8 px-4 py-3">
+              <img src="/projects/logiflow/wordmark.svg" alt="" width="70" height="10" class="h-2.5 w-auto" />
+              <span class="ml-auto flex items-center gap-1 rounded-full bg-[#30D158]/15 px-1.5 py-0.5">
+                <span class="h-1 w-1 rounded-full bg-[#30D158]" />
+                <span class="h-1 w-5 rounded-full bg-[#30D158]/50" />
+              </span>
+            </div>
+            <svg viewBox="0 0 300 220" preserveAspectRatio="xMinYMid slice" class="h-full w-full flex-1" aria-hidden="true">
+              <path d="M0 60 L300 20 M0 150 L300 110 M60 0 L110 220 M180 0 L150 220 M250 0 L270 220 M0 200 L300 180" stroke="rgba(120,140,255,0.16)" stroke-width="3" fill="none" />
+              <path d="M20 100 L300 80 M100 0 L80 220" stroke="rgba(120,140,255,0.08)" stroke-width="1.5" fill="none" />
+              <path class="route" d="M30 190 L55 172 L80 178 L98 150 L125 154 L140 124 L168 116 L176 88 L200 66" fill="none" stroke="#FF6B35" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              {[[30, 190], [98, 150], [140, 124], [200, 66]].map(([x, y]) => (
+                <circle cx={x} cy={y} r="4" fill="#0a0f1c" stroke="#fff" stroke-width="2" />
+              ))}
+              <path d="M0 -7 L6 7 L0 3 L-6 7 Z" fill="#80D8F8" transform="translate(98 150) rotate(40)" />
+              <path d="M0 -7 L6 7 L0 3 L-6 7 Z" fill="#80D8F8" transform="translate(60 95) rotate(-60)" />
+            </svg>
+          </div>
+
+          {/* App del conductor (esquema) */}
+          <div class="phone absolute -bottom-6 right-5 w-[7.25rem] rounded-[1.6rem] border-[3px] border-[#1d1d1f] bg-[#0b0f18] p-1.5 shadow-2xl sm:right-8 sm:w-[8.5rem]">
+            <div class="mx-auto mb-1.5 h-1.5 w-8 rounded-full bg-black" />
+            <div class="notif rounded-lg border-l-2 border-[#80D8F8] bg-white/[0.08] px-2 py-1.5">
+              <div class="h-1.5 w-3/4 rounded-full bg-[#80D8F8]/70" />
+              <div class="mt-1 h-1 w-1/2 rounded-full bg-white/20" />
+            </div>
+            <div class="mt-1.5 space-y-1">
+              {['#30D158', '#0A84FF', 'rgba(255,255,255,.18)', 'rgba(255,255,255,.18)'].map((c, i) => (
+                <div class="flex items-center gap-1.5 rounded-md bg-white/[0.04] px-1.5 py-1">
+                  <span class="h-2.5 w-2.5 rounded-[3px]" style={`background:${i < 2 ? c : 'rgba(255,255,255,.12)'}`} />
+                  <span class="h-1 flex-1 rounded-full bg-white/15" />
+                  <span class="h-2 w-5 rounded-full" style={`background:${c}`} />
+                </div>
+              ))}
+            </div>
+            <div class="mt-1.5 h-5 rounded-full bg-[#FF6B35]" />
+            <div class="h-6" />
+          </div>
+        </div>
       )
     }
     {
@@ -328,7 +357,17 @@ for (let y = 0; y < 21; y++)
     14%, 70% { opacity: 1; transform: none; }
     85%, 100% { opacity: 0; }
   }
+  /* LogiFlow: llega el aviso de ruta nueva */
+  .notif {
+    animation: notif 3.2s var(--ease-apple) infinite;
+  }
+  @keyframes notif {
+    0%, 40% { opacity: 0; transform: translateY(-6px); }
+    52%, 90% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .notif { animation: none; }
     .ghost { animation: none; }
     .run .verdict { animation: none; opacity: 1; }
     .qr .scan { animation: none; opacity: 0; }
