@@ -2,35 +2,57 @@
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
+import { getLang, esPathOf, localePath } from '../i18n';
 
 interface Props {
   title?: string;
   description?: string;
 }
 
+const lang = getLang(Astro.url);
 const {
-  title = 'Juan Sebastián Ortega Muñoz — Portafolio',
-  description = 'Ingeniero de Sistemas. Arquitectura de software, sistemas distribuidos, IA y seguridad. Proyectos, arquitectura y documentación.',
+  title = lang === 'en' ? 'Juan Sebastián Ortega Muñoz — Portfolio' : 'Juan Sebastián Ortega Muñoz — Portafolio',
+  description = lang === 'en'
+    ? 'Systems Engineer. Software architecture, distributed systems, AI and security. Projects, architecture and documentation.'
+    : 'Ingeniero de Sistemas. Arquitectura de software, sistemas distribuidos, IA y seguridad. Proyectos, arquitectura y documentación.',
 } = Astro.props;
 
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const esPath = esPathOf(Astro.url);
+const hrefEs = new URL(esPath, Astro.site);
+const hrefEn = new URL(localePath('en', esPath), Astro.site);
 ---
 
 <!doctype html>
-<html lang="es" class="no-js">
+<html lang={lang} class="no-js">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={hrefEs} />
+    <link rel="alternate" hreflang="en" href={hrefEn} />
+    <link rel="alternate" hreflang="x-default" href={hrefEs} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_CO'} />
     <meta property="og:url" content={canonical} />
     <meta name="theme-color" content="#000000" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <script is:inline>
+      document.documentElement.classList.remove('no-js');
+      // Primera visita a la raíz: si el navegador no está en español, o la persona ya escogió inglés, va a /en/.
+      if (location.pathname === '/' && !location.hash) {
+        var saved = null;
+        try { saved = localStorage.getItem('lang'); } catch (e) {}
+        var langs = navigator.languages || [navigator.language];
+        var es = false;
+        for (var i = 0; i < langs.length; i++) if ((langs[i] || '').toLowerCase().indexOf('es') === 0) es = true;
+        if (saved === 'en' || (!saved && !es)) location.replace('/en/');
+      }
+    </script>
   </head>
   <body class="min-h-screen bg-base text-ink">
     <div class="spotlight" aria-hidden="true"></div>

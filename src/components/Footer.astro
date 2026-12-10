@@ -1,4 +1,6 @@
 ---
+import { useT } from '../i18n';
+const t = useT(Astro.url);
 const year = new Date().getFullYear();
 ---
 
@@ -8,7 +10,7 @@ const year = new Date().getFullYear();
     <div class="flex gap-5">
       <a class="hover:text-ink" href="https://github.com/Juanseom" target="_blank" rel="noopener">GitHub</a>
       <a class="hover:text-ink" href="https://www.linkedin.com/in/juansebastianortega" target="_blank" rel="noopener">LinkedIn</a>
-      <a class="hover:text-ink" href="mailto:juanse.om13@gmail.com">Correo</a>
+      <a class="hover:text-ink" href="mailto:juanse.om13@gmail.com">{t('Correo', 'Email')}</a>
     </div>
   </div>
 </footer>

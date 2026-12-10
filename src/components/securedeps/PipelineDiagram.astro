@@ -1,24 +1,26 @@
 ---
 /** Pipeline de SecureDeps: una pista principal en secuencia y una pista de seguridad en paralelo. */
+import { useT } from '../../i18n';
+const t = useT(Astro.url);
 const main = [
-  { name: 'Escaneo SCA', tech: 'Trivy · JSON, SARIF y SBOM', mine: true },
-  { name: 'Remediación', tech: 'Actualiza versiones y abre el PR' },
-  { name: 'Validación', tech: 'Tests + Security Gate' },
-  { name: 'Métricas', tech: 'MTTR en el dashboard' },
+  { name: t('Escaneo SCA', 'SCA scan'), tech: t('Trivy · JSON, SARIF y SBOM', 'Trivy · JSON, SARIF and SBOM'), mine: true },
+  { name: t('Remediación', 'Remediation'), tech: t('Actualiza versiones y abre el PR', 'Bumps versions and opens the PR') },
+  { name: t('Validación', 'Validation'), tech: 'Tests + Security Gate' },
+  { name: t('Métricas', 'Metrics'), tech: t('MTTR en el dashboard', 'MTTR on the dashboard') },
 ];
 const parallel = [
-  { name: 'Secretos', tech: 'Gitleaks · TruffleHog' },
-  { name: 'Análisis estático', tech: 'Bandit · Semgrep' },
+  { name: t('Secretos', 'Secrets'), tech: 'Gitleaks · TruffleHog' },
+  { name: t('Análisis estático', 'Static analysis'), tech: 'Bandit · Semgrep' },
 ];
 ---
 
 <div class="mx-auto max-w-5xl">
-  <div class="glass mx-auto w-fit rounded-full px-5 py-2 text-sm">Push o pull request a main</div>
+  <div class="glass mx-auto w-fit rounded-full px-5 py-2 text-sm">{t('Push o pull request a main', 'Push or pull request to main')}</div>
 
   <div class="mt-8 grid gap-6 md:grid-cols-[1.4fr_1fr]">
     <!-- Pista principal -->
     <div class="rounded-[2rem] border border-white/8 bg-white/[0.02] p-5">
-      <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">En secuencia</p>
+      <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">{t('En secuencia', 'In sequence')}</p>
       <div class="flex flex-col items-stretch">
         {
           main.map((s, i) => (
@@ -26,7 +28,7 @@ const parallel = [
               <div class:list={['rounded-2xl px-5 py-4', s.mine ? 'node-mine' : 'glass']}>
                 <div class="flex items-baseline justify-between gap-3">
                   <p class="font-semibold">{s.name}</p>
-                  {s.mine && <p class="text-[0.62rem] font-semibold uppercase tracking-wider text-[#5DE38A]">Mi parte</p>}
+                  {s.mine && <p class="text-[0.62rem] font-semibold uppercase tracking-wider text-[#5DE38A]">{t('Mi parte', 'My part')}</p>}
                 </div>
                 <p class="mt-1 text-sm text-ink-2">{s.tech}</p>
               </div>
@@ -40,7 +42,7 @@ const parallel = [
     <!-- Pista paralela -->
     <div class="flex flex-col gap-6">
       <div class="rounded-[2rem] border border-white/8 bg-white/[0.02] p-5">
-        <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">En paralelo</p>
+        <p class="mb-4 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">{t('En paralelo', 'In parallel')}</p>
         <div class="space-y-3">
           {
             parallel.map((s) => (
@@ -53,8 +55,8 @@ const parallel = [
         </div>
       </div>
       <div class="rounded-[2rem] border border-dashed border-white/12 p-5">
-        <p class="font-semibold">Pestaña Security de GitHub</p>
-        <p class="mt-1 text-sm text-ink-2">Todos los hallazgos llegan aquí en formato SARIF.</p>
+        <p class="font-semibold">{t('Pestaña Security de GitHub', 'GitHub Security tab')}</p>
+        <p class="mt-1 text-sm text-ink-2">{t('Todos los hallazgos llegan aquí en formato SARIF.', 'All findings end up here in SARIF format.')}</p>
       </div>
     </div>
   </div>

@@ -6,19 +6,21 @@ interface Props {
   width: number;
   height: number;
 }
+import { useT } from '../i18n';
 const { src, poster, width, height } = Astro.props;
+const t = useT(Astro.url);
 ---
 
 <div class="mt-20 text-center" data-reveal>
   <button type="button" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]" data-open-video>
-    Ver el video completo
+    {t('Ver el video completo', 'Watch the full video')}
   </button>
 </div>
 
 <dialog class="video-dialog" data-video-dialog>
   <div class="relative">
     <button type="button" class="absolute -top-12 right-0 rounded-full bg-white/10 px-4 py-2 text-sm text-ink" data-close-video>
-      Cerrar
+      {t('Cerrar', 'Close')}
     </button>
     <video src={src} poster={poster} controls playsinline preload="none" width={width} height={height} class="w-full rounded-2xl"></video>
   </div>

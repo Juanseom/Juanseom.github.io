@@ -3,20 +3,25 @@
  * Menú flotante. La opción de la sección que se está viendo queda en negrilla.
  * En las páginas de cada proyecto queda marcada "Proyectos".
  */
-const onCase = Astro.url.pathname.startsWith('/proyectos');
+import { getLang, localePath, altPath } from '../i18n';
+
+const lang = getLang(Astro.url);
+const onCase = /^\/(en\/projects|proyectos)\//.test(Astro.url.pathname);
 const initial = onCase ? 'proyectos' : 'inicio';
+const en = lang === 'en';
 
 const links = [
-  { id: 'proyectos', href: '/#proyectos', label: 'Proyectos' },
-  { id: 'sobre-mi', href: '/#sobre-mi', label: 'Sobre mí' },
-  { id: 'contacto', href: '/#contacto', label: 'Contacto' },
+  { id: 'proyectos', href: localePath(lang, '/#proyectos'), label: en ? 'Projects' : 'Proyectos' },
+  { id: 'sobre-mi', href: localePath(lang, '/#sobre-mi'), label: en ? 'About' : 'Sobre mí' },
+  { id: 'contacto', href: localePath(lang, '/#contacto'), label: en ? 'Contact' : 'Contacto' },
 ];
+const other = en ? 'es' : 'en';
 ---
 
 <header class="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-  <nav class="glass flex items-center gap-0.5 rounded-full p-1.5 text-sm" aria-label="Principal">
+  <nav class="glass flex items-center gap-0.5 rounded-full p-1.5 text-sm" aria-label={en ? 'Main' : 'Principal'}>
     <a
-      href="/"
+      href={localePath(lang, '/')}
       class:list={['nav-item tracking-tight', initial === 'inicio' && 'is-active']}
       data-nav-id="inicio"
       data-label="Sebastián Ortega"
@@ -35,6 +40,17 @@ const links = [
         </a>
       ))
     }
+    <a
+      href={altPath(Astro.url)}
+      hreflang={other}
+      lang={other}
+      class="lang-switch nav-item"
+      data-lang-switch={other}
+      aria-label={en ? 'Ver en español' : 'View in English'}
+      title={en ? 'Ver en español' : 'View in English'}
+    >
+      {other.toUpperCase()}
+    </a>
     <a
       href="https://www.linkedin.com/in/juansebastianortega"
       target="_blank"
@@ -75,6 +91,15 @@ const links = [
       display: none;
     }
   }
+  .lang-switch {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    padding-inline: 0.65rem;
+  }
+  .lang-switch::after {
+    content: none;
+  }
   .nav-item:hover {
     color: var(--color-ink);
   }
@@ -86,6 +111,14 @@ const links = [
 </style>
 
 <script>
+  // El idioma que escoge la persona se recuerda (ver el script del <head> en Base).
+  const KEY = 'lang';
+  document.querySelectorAll<HTMLAnchorElement>('[data-lang-switch]').forEach((a) =>
+    a.addEventListener('click', () => {
+      try { localStorage.setItem(KEY, a.dataset.langSwitch!); } catch {}
+    }),
+  );
+
   const items = new Map<string, HTMLElement>();
   document.querySelectorAll<HTMLElement>('[data-nav-id]').forEach((a) => items.set(a.dataset.navId!, a));
 

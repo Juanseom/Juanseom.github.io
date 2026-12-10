@@ -1,0 +1,162 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/case/Hero.astro';
+import Title from '../components/case/Title.astro';
+import Problem from '../components/case/Problem.astro';
+import Next from '../components/case/Next.astro';
+import PipelineDiagram from '../components/securedeps/PipelineDiagram.astro';
+import DemoVideo from '../components/DemoVideo.astro';
+import FullVideo from '../components/FullVideo.astro';
+import BrowserWindow from '../components/BrowserWindow.astro';
+import { getProject } from '../data/projects';
+import { getLang, useT } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useT(Astro.url);
+const p = getProject('securedeps', lang);
+const A = p.accent;
+
+const steps = [
+  { title: t('Detecta', 'Detect'), text: t('Revisa las dependencias en cada push y encuentra versiones con vulnerabilidades conocidas.', 'Checks dependencies on every push and finds versions with known vulnerabilities.') },
+  { title: t('Corrige', 'Fix'), text: t('Sube cada paquete a una versión segura y abre un pull request.', 'Bumps each package to a safe version and opens a pull request.') },
+  { title: t('Valida', 'Validate'), text: t('Corre las pruebas y vuelve a escanear antes de aprobar el cambio.', 'Runs the tests and scans again before approving the change.') },
+];
+
+const mine = [
+  t('Integré Trivy al pipeline para encontrar CVEs en dependencias de Python, Node.js y Java.', 'Integrated Trivy into the pipeline to find CVEs in Python, Node.js and Java dependencies.'),
+  t('Generé los reportes en SARIF, que llegan a la pestaña Security de GitHub.', 'Generated the SARIF reports that show up in GitHub’s Security tab.'),
+  t('Generé el SBOM en formato CycloneDX: el inventario de todas las dependencias.', 'Generated the SBOM in CycloneDX format: the inventory of every dependency.'),
+  t('Definí los umbrales de severidad que hacen fallar el build.', 'Defined the severity thresholds that fail the build.'),
+];
+
+const stack = ['Trivy', 'CycloneDX', 'SARIF', 'Gitleaks', 'TruffleHog', 'Bandit', 'Semgrep', 'GitHub Actions', 'Python', 'pytest', 'Flask'];
+
+const REPO = 'https://github.com/Eliza-05/SecureDeps';
+const docs = [
+  [t('Documentación del proyecto', 'Project documentation'), REPO + '#readme'],
+  [t('Análisis de seguridad y threat model', 'Security analysis and threat model'), REPO + '/blob/main/NETWORK_SECURITY_ANALYSIS.md'],
+  [t('Workflows de GitHub Actions', 'GitHub Actions workflows'), REPO + '/tree/main/.github/workflows'],
+  [t('Dashboard en vivo', 'Live dashboard'), 'https://eliza-05.github.io/SecureDeps/dashboard/'],
+];
+
+const DEMO = '/projects/securedeps/demo';
+const GH = 'github.com/Eliza-05/SecureDeps';
+const scenes = [
+  { n: '01', file: 'escaneo', h: 530, url: GH + '/actions', title: t('Escanea en cada push.', 'Scans on every push.'), text: t('Trivy revisa las dependencias apenas llega un cambio.', 'Trivy checks the dependencies as soon as a change lands.'), mine: true },
+  { n: '02', file: 'remediacion', h: 524, url: GH + '/actions', title: t('Corrige solo.', 'Fixes on its own.'), text: t('Sube cada paquete a su versión segura.', 'Bumps each package to its safe version.') },
+  { n: '03', file: 'pr', h: 564, url: GH + '/pull/31', title: t('Abre el pull request.', 'Opens the pull request.'), text: t('Con los paquetes, la severidad y el CVE.', 'With the packages, the severity and the CVE.') },
+  { n: '04', file: 'validacion', h: 712, url: GH + '/actions', title: t('Valida antes de aprobar.', 'Validates before approving.'), text: t('Corre las pruebas y mide el tiempo de remediación.', 'Runs the tests and measures the time to remediate.') },
+  { n: '05', file: 'merge', h: 448, url: GH + '/pull/31', title: t('Se fusiona.', 'It gets merged.'), text: t('El arreglo entra a develop.', 'The fix lands in develop.') },
+  { n: '06', file: 'dashboard', h: 640, url: 'eliza-05.github.io/SecureDeps/dashboard', title: t('Todo queda medido.', 'Everything is measured.'), text: t('El dashboard del proyecto en GitHub Pages.', 'The project dashboard on GitHub Pages.') },
+];
+const rows = [[scenes[0]], [scenes[1], scenes[2]], [scenes[3], scenes[4]], [scenes[5]]];
+
+const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'María Paula Rodríguez', 'Juan Andrés Suárez'];
+---
+
+<Base title="SecureDeps · Sebastián Ortega" description={t('Pipeline de CI/CD que encuentra dependencias vulnerables y abre la corrección automáticamente.', 'A CI/CD pipeline that finds vulnerable dependencies and opens the fix automatically.')}>
+  <Hero project={p} logo="/projects/securedeps/icon.svg" meta={[p.period, t('Equipo de 4', 'Team of 4'), p.role]} demo />
+
+  <Problem project={p} />
+
+  <!-- Cómo funciona -->
+  <section class="px-6 py-24">
+    <div class="mx-auto grid max-w-5xl gap-4 sm:grid-cols-3">
+      {
+        steps.map((s, i) => (
+          <div class="glass rounded-[2rem] p-8 text-center" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <p class="text-sm text-ink-3">0{i + 1}</p>
+            <h3 class="mt-3 text-2xl font-semibold tracking-tight">{s.title}</h3>
+            <p class="mt-2 text-ink-2">{s.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Pipeline -->
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
+    <Title title={t('El pipeline.', 'The pipeline.')} text={t('Cinco workflows de GitHub Actions. Tres en secuencia para corregir y dos en paralelo para revisar el resto.', 'Five GitHub Actions workflows. Three in sequence to fix, and two in parallel to check everything else.')} />
+    <div class="mt-16" data-reveal>
+      <PipelineDiagram />
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text={t('Un ciclo completo en el repositorio: de la vulnerabilidad al arreglo aprobado.', 'A full cycle in the repository: from the vulnerability to the approved fix.')} />
+
+    <div class="mx-auto mt-16 max-w-5xl space-y-24">
+      {
+        rows.map((row) => (
+          <div class:list={['grid gap-12 lg:gap-6', row.length === 2 && 'lg:grid-cols-2']}>
+            {row.map((s) => (
+              <figure data-reveal>
+                <figcaption class="mb-6 text-center">
+                  <p class="text-xs font-medium" style={`color:${A}`}>
+                    {s.n}
+                    {s.mine && <span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">{t('Mi parte', 'My part')}</span>}
+                  </p>
+                  <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{s.title}</p>
+                  <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+                </figcaption>
+                <BrowserWindow url={s.url}>
+                  <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={1280} height={s.h} label={s.title} />
+                </BrowserWindow>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={672} />
+  </section>
+
+  <!-- Mi aporte -->
+  <section class="px-6 py-24">
+    <Title title={t('Mi parte.', 'My part.')} text={t('Me encargué del escaneo de dependencias y del SBOM.', 'I owned the dependency scanning and the SBOM.')} />
+    <ul class="glass mx-auto mt-16 max-w-2xl space-y-4 rounded-[2rem] p-8 sm:p-10" data-reveal>
+      {
+        mine.map((it) => (
+          <li class="flex gap-3 leading-relaxed text-ink-2">
+            <span class="mt-2.5 h-1 w-1 shrink-0 rounded-full" style={`background:${A}`} />
+            <span>{it}</span>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Stack -->
+  <section class="px-6 py-20">
+    <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
+      {stack.map((s) => <span class="chip">{s}</span>)}
+    </div>
+  </section>
+
+  <!-- Documentación -->
+  <section id="documentos" class="scroll-mt-20 px-6 py-24">
+    <Title title={t('Documentación.', 'Documentation.')} />
+    <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
+      {
+        docs.map(([name, url], i) => (
+          <li data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <a href={url} target="_blank" rel="noopener" class="group flex items-center justify-between py-5">
+              <span class="font-medium transition-transform duration-500 ease-apple group-hover:translate-x-1">{name}</span>
+              <span class="text-ink-3 transition-colors group-hover:text-ink">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Equipo -->
+  <section class="px-6 pb-28 pt-8 text-center">
+    <p class="text-sm text-ink-3" data-reveal>{t('Equipo', 'Team')}</p>
+    <p class="mx-auto mt-3 max-w-3xl text-lg text-ink-2" data-reveal>{team.join(' · ')}</p>
+  </section>
+
+  <Next current="securedeps" />
+</Base>

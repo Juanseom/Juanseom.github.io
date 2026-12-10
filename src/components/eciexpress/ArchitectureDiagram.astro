@@ -3,23 +3,25 @@
  * Diagrama de contenedores de ECIEXPRESS (vista C4 simplificada), hecho en HTML/CSS
  * para que se vea nítido, se adapte al celular y siga el estilo de vidrio del sitio.
  */
+import { useT } from '../../i18n';
+const t = useT(Astro.url);
 const services = [
-  { name: 'identity', desc: 'Usuarios, roles, tiendas, sesiones' },
-  { name: 'products', desc: 'Catálogo, inventario, modelos 3D' },
-  { name: 'orders', desc: 'Ciclo de vida del pedido y chat', mine: true },
-  { name: 'financial', desc: 'Billetera, pagos, escrow, recibos' },
-  { name: 'fulfillment', desc: 'Códigos QR y entregas' },
-  { name: 'notifications', desc: 'Correo, WhatsApp, SMS, in-app' },
-  { name: 'reporting', desc: 'KPIs y monitoreo' },
+  { name: 'identity', desc: t('Usuarios, roles, tiendas, sesiones', 'Users, roles, shops, sessions') },
+  { name: 'products', desc: t('Catálogo, inventario, modelos 3D', 'Catalog, inventory, 3D models') },
+  { name: 'orders', desc: t('Ciclo de vida del pedido y chat', 'Order lifecycle and chat'), mine: true },
+  { name: 'financial', desc: t('Billetera, pagos, escrow, recibos', 'Wallet, payments, escrow, receipts') },
+  { name: 'fulfillment', desc: t('Códigos QR y entregas', 'QR codes and deliveries') },
+  { name: 'notifications', desc: t('Correo, WhatsApp, SMS, in-app', 'Email, WhatsApp, SMS, in-app') },
+  { name: 'reporting', desc: t('KPIs y monitoreo', 'KPIs and monitoring') },
 ];
 
 const externals = [
-  { name: 'Firebase Auth', desc: 'Identidad federada' },
-  { name: 'Wompi', desc: 'Recargas: tarjeta, Nequi, PSE' },
-  { name: 'Azure Blob Storage', desc: 'Imágenes y modelos 3D' },
-  { name: 'Application Insights', desc: 'Telemetría y trazas' },
-  { name: 'Hunyuan3D en AWS (GPU)', desc: 'Fotos → modelo 3D' },
-  { name: 'Gmail · WhatsApp · Twilio', desc: 'Canales de salida' },
+  { name: 'Firebase Auth', desc: t('Identidad federada', 'Federated identity') },
+  { name: 'Wompi', desc: t('Recargas: tarjeta, Nequi, PSE', 'Top-ups: card, Nequi, PSE') },
+  { name: 'Azure Blob Storage', desc: t('Imágenes y modelos 3D', 'Images and 3D models') },
+  { name: 'Application Insights', desc: t('Telemetría y trazas', 'Telemetry and traces') },
+  { name: t('Hunyuan3D en AWS (GPU)', 'Hunyuan3D on AWS (GPU)'), desc: t('Fotos → modelo 3D', 'Photos → 3D model') },
+  { name: 'Gmail · WhatsApp · Twilio', desc: t('Canales de salida', 'Outbound channels') },
 ];
 ---
 
@@ -27,17 +29,17 @@ const externals = [
   <div class="flex flex-col items-stretch">
     <!-- Capa de entrada -->
     <div class="node glass rounded-2xl px-5 py-4 text-center">
-      <p class="node-kicker">Cliente</p>
+      <p class="node-kicker">{t('Cliente', 'Client')}</p>
       <p class="font-semibold">Web app React + Vite</p>
-      <p class="node-desc">Comprador · Vendedor · Admin — Azure Static Web Apps</p>
+      <p class="node-desc">{t('Comprador · Vendedor · Admin', 'Buyer · Seller · Admin')} — Azure Static Web Apps</p>
     </div>
 
     <div class="wire" aria-hidden="true"><i></i></div>
 
     <div class="node glass rounded-2xl px-5 py-4 text-center">
-      <p class="node-kicker">Única puerta de entrada</p>
+      <p class="node-kicker">{t('Única puerta de entrada', 'Single entry point')}</p>
       <p class="font-semibold">API Gateway (NestJS)</p>
-      <p class="node-desc">Autenticación, enriquecimiento de identidad, rate limiting, proxy HTTP y WebSocket</p>
+      <p class="node-desc">{t('Autenticación, enriquecimiento de identidad, rate limiting, proxy HTTP y WebSocket', 'Authentication, identity enrichment, rate limiting, HTTP and WebSocket proxy')}</p>
     </div>
 
     <div class="wire" aria-hidden="true"><i></i></div>
@@ -58,7 +60,7 @@ const externals = [
             >
               <p class="text-sm font-semibold">{s.name}</p>
               <p class="node-desc !text-[0.7rem] leading-snug">{s.desc}</p>
-              {s.mine && <p class="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-[#FFCC4D]">Mi servicio</p>}
+              {s.mine && <p class="mt-1.5 text-[0.65rem] font-semibold uppercase tracking-wider text-[#FFCC4D]">{t('Mi servicio', 'My service')}</p>}
             </div>
           ))
         }
@@ -68,28 +70,28 @@ const externals = [
     <div class="wire" aria-hidden="true"><i></i></div>
 
     <div class="node bus rounded-2xl px-5 py-4 text-center">
-      <p class="node-kicker">Comunicación asíncrona</p>
+      <p class="node-kicker">{t('Comunicación asíncrona', 'Asynchronous messaging')}</p>
       <p class="font-semibold">Azure Service Bus · topic <code class="text-[#FFCC4D]">eciexpress_events</code></p>
-      <p class="node-desc">Transactional Outbox al publicar · consumidores idempotentes al recibir</p>
+      <p class="node-desc">{t('Transactional Outbox al publicar · consumidores idempotentes al recibir', 'Transactional Outbox when publishing · idempotent consumers when receiving')}</p>
     </div>
 
     <div class="wire" aria-hidden="true"><i></i></div>
 
     <div class="grid grid-cols-2 gap-2 sm:grid-cols-3">
       <div class="node glass rounded-2xl px-4 py-3 text-center sm:col-span-2">
-        <p class="font-semibold">PostgreSQL por servicio</p>
-        <p class="node-desc">Neon serverless · TLS obligatorio · sin bases compartidas</p>
+        <p class="font-semibold">{t('PostgreSQL por servicio', 'PostgreSQL per service')}</p>
+        <p class="node-desc">{t('Neon serverless · TLS obligatorio · sin bases compartidas', 'Neon serverless · TLS required · no shared databases')}</p>
       </div>
       <div class="node glass rounded-2xl px-4 py-3 text-center">
         <p class="font-semibold">Redis</p>
-        <p class="node-desc">Caché de identidad y rate limiting distribuido</p>
+        <p class="node-desc">{t('Caché de identidad y rate limiting distribuido', 'Identity cache and distributed rate limiting')}</p>
       </div>
     </div>
   </div>
 
   <!-- Externos -->
   <aside class="rounded-3xl border border-dashed border-white/12 p-4">
-    <p class="mb-3 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">Servicios externos</p>
+    <p class="mb-3 text-[0.7rem] uppercase tracking-[0.2em] text-ink-3">{t('Servicios externos', 'External services')}</p>
     <ul class="space-y-2">
       {
         externals.map((e) => (

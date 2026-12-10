@@ -3,42 +3,44 @@
  * Arquitectura de DiNNo en Azure, rehecha en HTML para que viva sobre el fondo oscuro.
  * Basada en el diagrama del repositorio del backend.
  */
+import { useT } from '../../i18n';
+const t = useT(Astro.url);
 const modules = [
-  'Identidad y acceso',
-  'Operación del restaurante',
-  'Reservas y check-in',
-  'Búsqueda y disponibilidad',
-  'Notificaciones',
-  'Informe con IA',
+  t('Identidad y acceso', 'Identity and access'),
+  t('Operación del restaurante', 'Restaurant operations'),
+  t('Reservas y check-in', 'Reservations and check-in'),
+  t('Búsqueda y disponibilidad', 'Search and availability'),
+  t('Notificaciones', 'Notifications'),
+  t('Informe con IA', 'AI report'),
 ];
 const resources = [
-  { name: 'PostgreSQL Flexible', desc: 'Principal + réplica en espera' },
-  { name: 'Redis administrado', desc: 'Pub/Sub de WebSocket entre réplicas' },
-  { name: 'Key Vault', desc: 'Secretos del backend' },
-  { name: 'Container Registry', desc: 'Imágenes del backend' },
-  { name: 'Log Analytics', desc: 'Logs, métricas y alertas' },
+  { name: 'PostgreSQL Flexible', desc: t('Principal + réplica en espera', 'Primary + standby replica') },
+  { name: t('Redis administrado', 'Managed Redis'), desc: t('Pub/Sub de WebSocket entre réplicas', 'WebSocket Pub/Sub across replicas') },
+  { name: 'Key Vault', desc: t('Secretos del backend', 'Backend secrets') },
+  { name: 'Container Registry', desc: t('Imágenes del backend', 'Backend images') },
+  { name: 'Log Analytics', desc: t('Logs, métricas y alertas', 'Logs, metrics and alerts') },
 ];
 const externals = [
-  { name: 'Firebase', desc: 'Autenticación y notificaciones push' },
-  { name: 'Google Maps', desc: 'Mapas y geocodificación' },
-  { name: 'Claude API', desc: 'Informe semanal con IA' },
+  { name: 'Firebase', desc: t('Autenticación y notificaciones push', 'Authentication and push notifications') },
+  { name: 'Google Maps', desc: t('Mapas y geocodificación', 'Maps and geocoding') },
+  { name: 'Claude API', desc: t('Informe semanal con IA', 'Weekly AI report') },
 ];
 ---
 
 <div class="dinno-arch mx-auto grid max-w-6xl items-stretch gap-0 lg:grid-cols-[12rem_2.5rem_1fr_2.5rem_12rem]" style="--wire:#FF8456">
   <!-- Clientes -->
   <div class="flex flex-col justify-center gap-3">
-    <p class="diagram-label text-center lg:text-left">Clientes</p>
+    <p class="diagram-label text-center lg:text-left">{t('Clientes', 'Clients')}</p>
     <div class="node-mine rounded-2xl px-4 py-4">
       <div class="flex items-baseline justify-between gap-2">
-        <p class="text-sm font-semibold">App móvil</p>
-        <p class="text-[0.6rem] font-semibold uppercase tracking-wider text-[#FF8456]">Mi parte</p>
+        <p class="text-sm font-semibold">{t('App móvil', 'Mobile app')}</p>
+        <p class="text-[0.6rem] font-semibold uppercase tracking-wider text-[#FF8456]">{t('Mi parte', 'My part')}</p>
       </div>
-      <p class="diagram-desc">Comensal · Android e iOS · React Native</p>
+      <p class="diagram-desc">{t('Comensal · Android e iOS · React Native', 'Diner · Android and iOS · React Native')}</p>
     </div>
     <div class="glass rounded-2xl px-4 py-4">
-      <p class="text-sm font-semibold">Plataforma web</p>
-      <p class="diagram-desc">Restaurante y administrador · React + Vite en Static Web Apps</p>
+      <p class="text-sm font-semibold">{t('Plataforma web', 'Web platform')}</p>
+      <p class="diagram-desc">{t('Restaurante y administrador · React + Vite en Static Web Apps', 'Restaurant and admin · React + Vite on Static Web Apps')}</p>
     </div>
   </div>
 
@@ -50,7 +52,7 @@ const externals = [
 
     <div class="mt-3 rounded-3xl border border-white/10 bg-white/[0.03] p-4">
       <p class="text-sm font-semibold">Azure Container Apps</p>
-      <p class="diagram-desc">Backend en NestJS · monolito modular</p>
+      <p class="diagram-desc">{t('Backend en NestJS · monolito modular', 'NestJS backend · modular monolith')}</p>
       <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
         {
           modules.map((m) => (
@@ -59,10 +61,10 @@ const externals = [
         }
       </div>
       <div class="mt-2 rounded-xl border border-white/8 px-3 py-2 text-center text-[0.75rem] text-ink-2">
-        Eventos entre módulos con EventEmitter2
+        {t('Eventos entre módulos con EventEmitter2', 'Events between modules with EventEmitter2')}
       </div>
       <div class="mt-2 flex items-center justify-center gap-2 rounded-xl border border-white/8 px-3 py-2 text-[0.75rem] text-ink-2">
-        <span>Escalado automático</span>
+        <span>{t('Escalado automático', 'Autoscaling')}</span>
         <span class="flex gap-1" aria-hidden="true">
           <span class="h-2 w-5 rounded-full bg-white/20"></span>
           <span class="h-2 w-5 rounded-full bg-white/20"></span>
@@ -89,7 +91,7 @@ const externals = [
 
   <!-- Externos -->
   <div class="flex flex-col justify-center gap-3 rounded-[2rem] border border-dashed border-white/12 p-3">
-    <p class="diagram-label text-center lg:text-left">Servicios externos</p>
+    <p class="diagram-label text-center lg:text-left">{t('Servicios externos', 'External services')}</p>
     {
       externals.map((e) => (
         <div class="glass rounded-2xl px-4 py-3">

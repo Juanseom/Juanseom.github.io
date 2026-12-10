@@ -1,6 +1,7 @@
 ---
 import Ambient from '../Ambient.astro';
 import type { Project } from '../../data/projects';
+import { useT } from '../../i18n';
 
 interface Props {
   project: Project;
@@ -10,6 +11,7 @@ interface Props {
   demo?: boolean;
 }
 const { project: p, logo, meta, demo = false } = Astro.props;
+const t = useT(Astro.url);
 ---
 
 <section class="relative isolate px-6 pb-16 pt-40 text-center">
@@ -17,7 +19,7 @@ const { project: p, logo, meta, demo = false } = Astro.props;
   <div class="relative z-10 mx-auto max-w-4xl">
     <img
       src={logo}
-      alt={`Logo de ${p.name}`}
+      alt={t(`Logo de ${p.name}`, `${p.name} logo`)}
       width="80"
       height="80"
       class="mx-auto h-20 w-20 rounded-[1.4rem]"
@@ -42,17 +44,17 @@ const { project: p, logo, meta, demo = false } = Astro.props;
         class="rounded-full px-6 py-3 text-sm font-medium text-black transition-transform duration-300 hover:scale-[1.03]"
         style={`background:${p.accent}`}
       >
-        Repositorio
+        {t('Repositorio', 'Repository')}
       </a>
       {
         demo && (
           <a href="#demo" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">
-            Ver demo
+            {t('Ver demo', 'Watch demo')}
           </a>
         )
       }
       <a href="#documentos" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]">
-        Documentación
+        {t('Documentación', 'Documentation')}
       </a>
     </div>
   </div>

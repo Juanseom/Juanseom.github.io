@@ -1,16 +1,18 @@
 ---
 /** Flujo de re-optimización de LogiFlow: de un evento de tráfico a la ruta nueva en el celular del conductor. */
+import { useT } from '../../i18n';
+const t = useT(Astro.url);
 const steps = [
-  { name: 'Evento de tráfico', tech: 'Webhook externo' },
-  { name: 'Automatización', tech: 'n8n' },
+  { name: t('Evento de tráfico', 'Traffic event'), tech: t('Webhook externo', 'External webhook') },
+  { name: t('Automatización', 'Automation'), tech: 'n8n' },
   { name: 'API Gateway', tech: 'NestJS · HTTPS + JWT', mine: true },
-  { name: 'Optimizador', tech: 'gRPC · guarda las rutas en Redis' },
-  { name: 'Motor VRP', tech: 'VROOM + predictor de tráfico' },
-  { name: 'Tiempo real', tech: 'Socket.IO · lo publica el Gateway' },
+  { name: t('Optimizador', 'Optimizer'), tech: t('gRPC · guarda las rutas en Redis', 'gRPC · stores routes in Redis') },
+  { name: t('Motor VRP', 'VRP engine'), tech: t('VROOM + predictor de tráfico', 'VROOM + traffic predictor') },
+  { name: t('Tiempo real', 'Real time'), tech: t('Socket.IO · lo publica el Gateway', 'Socket.IO · published by the Gateway') },
 ];
 const ends = [
-  { name: 'Despachador', tech: 'Mapa en vivo · web' },
-  { name: 'Conductor', tech: 'App Android · push con Firebase' },
+  { name: t('Despachador', 'Dispatcher'), tech: t('Mapa en vivo · web', 'Live map · web') },
+  { name: t('Conductor', 'Driver'), tech: t('App Android · push con Firebase', 'Android app · Firebase push') },
 ];
 ---
 
@@ -21,7 +23,7 @@ const ends = [
         <div class:list={['node w-56 rounded-2xl px-4 py-4 text-center lg:w-36', s.mine ? 'node-mine' : 'glass']}>
           <p class="text-sm font-semibold leading-tight">{s.name}</p>
           <p class="mt-1 text-[0.72rem] leading-snug text-ink-2">{s.tech}</p>
-          {s.mine && <p class="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#64D2FF]">Mi parte</p>}
+          {s.mine && <p class="mt-1.5 text-[0.62rem] font-semibold uppercase tracking-wider text-[#64D2FF]">{t('Mi parte', 'My part')}</p>}
         </div>
         <div class="link" aria-hidden="true"><i style={`animation-delay:${i * 0.18}s`} /></div>
       </>

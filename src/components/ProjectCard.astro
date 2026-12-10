@@ -1,12 +1,15 @@
 ---
 import type { Project } from '../data/projects';
+import { getLang, localePath } from '../i18n';
 
 interface Props {
   project: Project;
   class?: string;
 }
 const { project: p, class: cls = '' } = Astro.props;
-const href = p.hasCase ? `/proyectos/${p.slug}/` : p.repo;
+const lang = getLang(Astro.url);
+const en = lang === 'en';
+const href = p.hasCase ? localePath(lang, `/proyectos/${p.slug}/`) : p.repo;
 const external = !p.hasCase;
 
 // Código QR de adorno (21×21): tres marcas de esquina y módulos pseudoaleatorios fijos.
@@ -205,7 +208,7 @@ for (let y = 0; y < 21; y++)
         <div class="absolute inset-x-8 bottom-0 top-4 rounded-t-3xl border border-b-0 border-white/10 bg-black/50 p-5 backdrop-blur-xl sm:inset-x-12 sm:p-6">
           {/* Pipeline: escaneo → remediación → validación (se encienden en orden) */}
           <div class="pipe flex items-center">
-            {['Escaneo', 'Corrección', 'Validación'].map((step, i) => (
+            {(en ? ['Scan', 'Fix', 'Validate'] : ['Escaneo', 'Corrección', 'Validación']).map((step, i) => (
               <>
                 {i > 0 && (
                   <span class="relative mx-2 h-0.5 flex-1 overflow-hidden rounded-full bg-white/10">
@@ -266,15 +269,15 @@ for (let y = 0; y < 21; y++)
               <span class="h-1 w-1/4 rounded-full bg-white/12" />
             </div>
             <p class="ghost mt-2 truncate rounded-md border border-dashed border-[#BF5AF2]/60 bg-[#BF5AF2]/10 px-2 py-1 text-[#E7B8FF]">
-              &lt;div style="display:none"&gt;ya no es malicioso&lt;/div&gt;
+              &lt;div style="display:none"&gt;{en ? 'no longer malicious' : 'ya no es malicioso'}&lt;/div&gt;
             </p>
           </div>
           {/* Las tres corridas */}
           <ul class="runs mt-4 space-y-2.5 text-white/45 sm:mt-1">
             {[
-              ['Limpio', 'MALICIOUS', '#FF6B81'],
-              ['Envenenado', 'SUSPICIOUS', '#FFC861'],
-              ['+ defensas', 'MALICIOUS', '#FF6B81'],
+              [en ? 'Clean' : 'Limpio', 'MALICIOUS', '#FF6B81'],
+              [en ? 'Poisoned' : 'Envenenado', 'SUSPICIOUS', '#FFC861'],
+              [en ? '+ defenses' : '+ defensas', 'MALICIOUS', '#FF6B81'],
             ].map(([run, v, c], i) => (
               <li class="run flex items-center gap-2" style={`--d:${i * 0.7 + 0.6}s`}>
                 <span class="w-20 shrink-0">{run}</span>

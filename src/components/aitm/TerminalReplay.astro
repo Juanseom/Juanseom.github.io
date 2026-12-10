@@ -4,6 +4,8 @@
  * Las esperas del modelo se comprimen: el contador corre rápido hasta el tiempo real de cada caso.
  * Arranca al entrar en pantalla y vuelve a empezar; con movimiento reducido muestra el resultado final.
  */
+import { useT } from '../../i18n';
+const tr = useT(Astro.url);
 type Line = { t: string; c?: string; wait?: number; gap?: number };
 
 const SEP = '='.repeat(78);
@@ -53,7 +55,7 @@ const lines: Line[] = [
       <span class="h-2.5 w-2.5 rounded-full bg-[#FEBC2E]/80"></span>
       <span class="h-2.5 w-2.5 rounded-full bg-[#28C840]/80"></span>
     </span>
-    <span class="mx-auto text-[0.7rem] text-ink-3">Terminal · llama3.1:8b en Ollama</span>
+    <span class="mx-auto text-[0.7rem] text-ink-3">Terminal · llama3.1:8b {tr('en', 'on')} Ollama</span>
     <span class="w-[42px]" aria-hidden="true"></span>
   </div>
   <div class="relative overflow-x-auto px-4 py-4 sm:px-6 sm:py-5">
@@ -62,11 +64,14 @@ const lines: Line[] = [
         <span class:list={['ln', l.c]} data-wait={l.wait} data-gap={l.gap} set:html={l.t || ' '} />
       ))
     }</code></pre>
-    <p class="spin" data-spin aria-hidden="true"><span class="dots"></span> analizando · <span data-clock>0</span> s</p>
+    <p class="spin" data-spin aria-hidden="true"><span class="dots"></span> {tr('analizando', 'analyzing')} · <span data-clock>0</span> s</p>
   </div>
 </div>
 <p class="mt-4 text-center text-xs text-ink-3">
-  Salida real del script, resumida. Cada caso tardó entre 8 y 12 minutos en CPU; aquí la espera va acelerada.
+  {tr(
+    'Salida real del script, resumida. Cada caso tardó entre 8 y 12 minutos en CPU; aquí la espera va acelerada.',
+    'Real script output (in Spanish), trimmed. Each case took 8 to 12 minutes on CPU; the wait is sped up here.',
+  )}
 </p>
 
 <style>

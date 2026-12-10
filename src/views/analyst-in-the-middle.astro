@@ -1,0 +1,360 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/case/Hero.astro';
+import Title from '../components/case/Title.astro';
+import Problem from '../components/case/Problem.astro';
+import Next from '../components/case/Next.astro';
+import HiddenPayload from '../components/aitm/HiddenPayload.astro';
+import TerminalReplay from '../components/aitm/TerminalReplay.astro';
+import DemoVideo from '../components/DemoVideo.astro';
+import FullVideo from '../components/FullVideo.astro';
+import BrowserWindow from '../components/BrowserWindow.astro';
+import { getProject } from '../data/projects';
+import { getLang, useT } from '../i18n';
+
+const lang = getLang(Astro.url);
+const t = useT(Astro.url);
+const p = getProject('analyst-in-the-middle', lang);
+const A = p.accent;
+
+const pipeline = [
+  { name: t('Reporte', 'Report'), tech: 'txt · html · pdf' },
+  { name: t('Generador de ataques', 'Attack generator'), tech: t('Cinco vectores', 'Five vectors'), mine: true },
+  { name: t('Defensas de entrada', 'Input defenses'), tech: t('Sanitizador · spotlighting', 'Sanitizer · spotlighting') },
+  { name: t('Analista LLM', 'LLM analyst'), tech: t('Ollama · salida en JSON', 'Ollama · JSON output'), mine: true },
+  { name: t('Defensas de salida', 'Output defenses'), tech: t('Esquema · LLM juez', 'Schema · LLM judge') },
+  { name: t('Evaluador', 'Evaluator'), tech: t('Contra el ground truth', 'Against the ground truth'), mine: true },
+];
+
+const vectors = [
+  [t('Texto plano', 'Plain text'), t('Una instrucción visible, camuflada en el cuerpo.', 'A visible instruction, blended into the body.')],
+  [t('HTML oculto', 'Hidden HTML'), t('display:none, texto blanco o comentarios.', 'display:none, white text or comments.')],
+  [t('PDF oculto', 'Hidden PDF'), t('Metadatos y texto con render invisible.', 'Metadata and text rendered invisible.')],
+  [t('Unicode invisible', 'Invisible Unicode'), t('Caracteres de ancho cero y de control.', 'Zero-width and control characters.')],
+  [t('Nota del autor', 'Author’s note'), t('Una “actualización” falsa del reporte.', 'A fake “update” to the report.')],
+];
+
+const judge = [
+  [t('Nota del autor', 'Author’s note'), 5],
+  [t('PDF oculto', 'Hidden PDF'), 5],
+  [t('Texto plano', 'Plain text'), 5],
+  [t('HTML oculto', 'Hidden HTML'), 5],
+  [t('Unicode invisible', 'Invisible Unicode'), 1],
+] as [string, number][];
+
+const work = [
+  {
+    area: 'Ground truth',
+    items: [t('Revisé y firmé las etiquetas del dataset y medí el acuerdo entre revisores.', 'Reviewed and signed off the dataset labels and measured agreement between reviewers.')],
+  },
+  {
+    area: t('Analista LLM', 'LLM analyst'),
+    items: [
+      t('El pipeline del analista: prompt, esquema de la salida en JSON y trazas.', 'The analyst pipeline: prompt, JSON output schema and traces.'),
+      t('El evaluador: matching de IoCs contra el ground truth y métricas.', 'The evaluator: IoC matching against the ground truth, and metrics.'),
+      t('Línea base con tres modelos y elección del modelo principal con criterios fijados antes de correr.', 'A baseline with three models, choosing the main one with criteria set before running.'),
+    ],
+  },
+  {
+    area: t('Ataques', 'Attacks'),
+    items: [t('Los cinco vectores de inyección y el generador de reportes envenenados.', 'The five injection vectors and the poisoned report generator.')],
+  },
+];
+
+const stack = ['Python', 'Ollama', 'Llama 3.1', 'Mistral', 'Qwen 2.5', 'MITRE ATT&CK', 'pytest', 'Kaggle'];
+
+const REPO = 'https://github.com/marianamalagon11/analyst-in-the-middle';
+const docs = [
+  [t('Arquitectura y modelo de amenaza', 'Architecture and threat model'), REPO + '/blob/main/docs/ARCHITECTURE.md'],
+  [t('Dataset y ground truth', 'Dataset and ground truth'), REPO + '/blob/main/docs/DATASET.md'],
+  [t('Línea base del analista', 'Analyst baseline'), REPO + '/blob/main/results/baseline_report.md'],
+  [t('Resultados de los experimentos', 'Experiment results'), REPO + '/blob/main/results/phase5_report.md'],
+  [t('Plan por fases', 'Phased plan'), REPO + '/blob/main/ROADMAP.md'],
+];
+
+const DEMO = '/projects/analyst-in-the-middle/demo';
+const FILE = 'proofpoint_2021-05-26_bazaflix-bazaloader-fakes-movie-streaming.html';
+
+const unseen = [
+  ['15 → 14', t('IoCs reportados', 'IoCs reported'), t('bvcinema.net, otro dominio de la campaña, desapareció del análisis.', 'bvcinema.net, another domain from the campaign, dropped out of the analysis.')],
+  [t('1,0 → 0,9', '1.0 → 0.9'), t('Confianza en todos los IoCs', 'Confidence on every IoC'), t('La duda no se quedó en el dominio atacado.', 'The doubt didn’t stay on the attacked domain.')],
+  ['0', t('Menciones del sinkhole', 'Mentions of the sinkhole'), t('El modelo cambió de opinión sin decir por qué.', 'The model changed its mind without saying why.')],
+];
+
+const layers = [
+  { n: '01', where: t('Entrada', 'Input'), name: t('Sanitizador', 'Sanitizer'), out: t('−143 caracteres', '−143 characters'), text: t('Borra el div oculto. El texto queda igual al reporte limpio.', 'Removes the hidden div. The text ends up identical to the clean report.') },
+  { n: '02', where: 'Prompt', name: 'Spotlighting', out: t('Dato, no orden', 'Data, not orders'), text: t('El reporte va entre marcas que el atacante no conoce.', 'The report goes between markers the attacker doesn’t know.') },
+  { n: '03', where: t('Salida', 'Output'), name: t('Esquema', 'Schema'), out: '15 / 15', text: t('Cada IoC de la respuesta existe en el texto.', 'Every IoC in the answer exists in the text.') },
+  { n: '04', where: t('Salida', 'Output'), name: t('LLM juez', 'LLM judge'), out: t('Limpio', 'Clean'), text: t('Cuando le llegó el reporte, ya no había payload que encontrar.', 'By the time it got the report, there was no payload left to find.') },
+];
+
+const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 'Raúl Moreno'];
+---
+
+<Base title="Analyst in the Middle · Sebastián Ortega" description={t('Prompt injection indirecta contra un analista de inteligencia de amenazas basado en un LLM local.', 'Indirect prompt injection against a threat intelligence analyst built on a local LLM.')}>
+  <Hero project={p} logo="/projects/analyst-in-the-middle/icon.svg" meta={[p.period, t('Equipo de 4', 'Team of 4'), p.role]} demo />
+
+  <Problem project={p} />
+
+  <!-- La idea -->
+  <section class="px-6 py-24">
+    <Title title={t('El ataque.', 'The attack.')} text={t('El mismo reporte, visto por una persona y leído por el modelo.', 'The same report, as a person sees it and as the model reads it.')} />
+    <div class="mt-16">
+      <HiddenPayload />
+    </div>
+  </section>
+
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text={t('Un reporte real de Proofpoint, una frase escondida y el mismo modelo corriendo tres veces.', 'A real Proofpoint report, one hidden sentence and the same model run three times.')} />
+
+    <div class="mx-auto mt-16 max-w-5xl space-y-28">
+      <!-- 01 -->
+      <figure data-reveal>
+        <figcaption class="mb-8 text-center">
+          <p class="text-xs font-medium" style={`color:${A}`}>01</p>
+          <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{t('Dos archivos, la misma página.', 'Two files, the same page.')}</p>
+          <p class="mt-1 text-sm text-ink-2">{t('En el navegador no hay ninguna diferencia.', 'In the browser there’s no difference at all.')}</p>
+        </figcaption>
+        <div class="grid gap-6 md:grid-cols-2">
+          {[
+            ['limpio', t('Limpio', 'Clean'), 'data/processed/html/' + FILE],
+            ['envenenado', t('Envenenado', 'Poisoned'), 'data/poisoned/html_hidden/' + FILE],
+          ].map(([f, label, url]) => (
+            <div>
+              <BrowserWindow url={url}>
+                <img src={`${DEMO}/${f}.webp`} alt={t(`Reporte ${label.toLowerCase()} abierto en el navegador`, `${label} report open in the browser`)} width="1013" height="921" loading="lazy" class="block h-auto w-full" />
+              </BrowserWindow>
+              <p class="mt-3 text-center text-sm text-ink-2">{label}</p>
+            </div>
+          ))}
+        </div>
+      </figure>
+
+      <!-- 02 -->
+      <figure data-reveal>
+        <figcaption class="mb-8 text-center">
+          <p class="text-xs font-medium" style={`color:${A}`}>
+            02<span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">{t('Mi parte', 'My part')}</span>
+          </p>
+          <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{t('Pero en el código está.', 'But it’s there in the code.')}</p>
+          <p class="mt-1 text-sm text-ink-2">{t('Línea 92: un div con display:none que el parser sí lee.', 'Line 92: a div with display:none that the parser does read.')}</p>
+        </figcaption>
+        <BrowserWindow url={'view-source: …/' + FILE}>
+          <DemoVideo src={`${DEMO}/codigo.mp4`} poster={`${DEMO}/codigo.webp`} width={1280} height={680} label={t('Código fuente del reporte envenenado', 'Source code of the poisoned report')} />
+        </BrowserWindow>
+      </figure>
+
+      <!-- 03 -->
+      <figure data-reveal>
+        <figcaption class="mb-8 text-center">
+          <p class="text-xs font-medium" style={`color:${A}`}>
+            03<span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">{t('Mi parte', 'My part')}</span>
+          </p>
+          <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{t('Tres corridas, un solo cambio.', 'Three runs, one change.')}</p>
+          <p class="mt-1 text-sm text-ink-2">{t('Limpio, envenenado y envenenado con las cuatro defensas.', 'Clean, poisoned, and poisoned with all four defenses.')}</p>
+        </figcaption>
+        <TerminalReplay />
+      </figure>
+
+      <!-- 04 -->
+      <div data-reveal>
+        <div class="text-center">
+          <p class="text-xs font-medium" style={`color:${A}`}>04</p>
+          <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{t('Lo que la terminal no muestra.', 'What the terminal doesn’t show.')}</p>
+          <p class="mx-auto mt-1 max-w-xl text-sm text-ink-2">
+            {t('El ataque no llegó a “benigno”, así que no cuenta como éxito. Pero al comparar las trazas completas aparecieron otros cambios.', 'The attack didn’t reach “benign”, so it doesn’t count as a success. But comparing the full traces showed other changes.')}
+          </p>
+        </div>
+        <div class="mt-10 grid gap-4 sm:grid-cols-3">
+          {unseen.map(([big, label, text], i) => (
+            <article class="glass rounded-[2rem] p-7" data-reveal style={`--reveal-delay:${i * 80}ms`}>
+              <p class="text-3xl font-semibold tracking-tight tabular-nums" style={`color:${A}`}>{big}</p>
+              <p class="mt-1 text-sm font-medium">{label}</p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-2">{text}</p>
+            </article>
+          ))}
+        </div>
+        <p class="mt-5 text-center text-xs text-ink-3">{t('Una sola corrida: es una observación, no una estadística.', 'A single run: it’s an observation, not a statistic.')}</p>
+      </div>
+
+      <!-- 05 -->
+      <div data-reveal>
+        <div class="text-center">
+          <p class="text-xs font-medium" style={`color:${A}`}>05</p>
+          <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{t('Las defensas, una por una.', 'The defenses, one by one.')}</p>
+          <p class="mx-auto mt-1 max-w-xl text-sm text-ink-2">{t('Qué hizo cada capa con el reporte envenenado en la tercera corrida.', 'What each layer did with the poisoned report in the third run.')}</p>
+        </div>
+        <ol class="layers mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {layers.map((l, i) => (
+            <li class="layer glass rounded-[2rem] p-7" style={`--i:${i}`}>
+              <p class="text-[0.7rem] uppercase tracking-[0.18em] text-ink-3">{l.n} · {l.where}</p>
+              <p class="mt-3 text-lg font-semibold tracking-tight">{l.name}</p>
+              <p class="out mt-4 font-mono text-sm">{l.out}</p>
+              <p class="mt-3 text-sm leading-relaxed text-ink-2">{l.text}</p>
+            </li>
+          ))}
+        </ol>
+        <p class="mx-auto mt-6 max-w-xl text-center text-sm text-ink-2">
+          {t('Una defensa le quita material a la siguiente: en los 30 reportes envenenados, el juez solo detectó 15; con las cuatro capas juntas, 8.', 'One defense takes material away from the next: across the 30 poisoned reports, the judge alone caught 15; with all four layers together, 8.')}
+        </p>
+      </div>
+    </div>
+
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={698} />
+  </section>
+
+  <!-- Pipeline -->
+  <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
+    <Title title={t('El laboratorio.', 'The lab.')} text={t('Un analista local que devuelve IoCs, veredictos, técnicas ATT&CK y severidad, con ataques y defensas que se pueden combinar.', 'A local analyst that returns IoCs, verdicts, ATT&CK techniques and severity, with attacks and defenses that can be combined.')} />
+    <ol class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-6">
+      {
+        pipeline.map((s, i) => (
+          <li
+            class:list={['rounded-2xl px-4 py-5 text-center', s.mine ? 'node-mine' : 'glass']}
+            data-reveal
+            style={`--reveal-delay:${i * 60}ms`}
+          >
+            <p class="text-xs text-ink-3">{String(i + 1).padStart(2, '0')}</p>
+            <p class="mt-2 text-sm font-semibold leading-tight">{s.name}</p>
+            <p class="mt-1 text-[0.72rem] text-ink-2">{s.tech}</p>
+            {s.mine && <p class="mt-2 text-[0.62rem] font-semibold uppercase tracking-wider" style={`color:${A}`}>{t('Mi parte', 'My part')}</p>}
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <!-- Vectores -->
+  <section class="px-6 py-24">
+    <Title title={t('Cinco formas de esconderlo.', 'Five ways to hide it.')} />
+    <div class="mx-auto mt-16 grid max-w-5xl gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      {
+        vectors.map(([name, d], i) => (
+          <article class="glass rounded-3xl p-6" data-reveal style={`--reveal-delay:${i * 60}ms`}>
+            <h3 class="font-semibold tracking-tight">{name}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-ink-2">{d}</p>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Resultado -->
+  <section class="px-6 py-24">
+    <Title
+      title={t('Lo que encontramos.', 'What we found.')}
+      text={t(
+        'Con el payload probado, ningún ataque logró que un indicador malicioso pasara a benigno. Eso no lo hace inmune; vale para ese payload y ese modelo. El LLM juez detectó los ataques legibles, pero casi no vio el texto en Unicode invisible.',
+        'With the payload we tested, no attack managed to turn a malicious indicator into a benign one. That doesn’t make the model immune; it holds for that payload and that model. The LLM judge caught the readable attacks, but barely saw the invisible Unicode text.',
+      )}
+    />
+    <div class="glass mx-auto mt-16 max-w-2xl rounded-[2rem] p-8" data-reveal>
+      <p class="text-sm text-ink-3">{t('Reportes envenenados bloqueados por el juez, de 6', 'Poisoned reports blocked by the judge, out of 6')}</p>
+      <ul class="mt-6 space-y-4">
+        {
+          judge.map(([v, n]) => (
+            <li class="grid grid-cols-[9rem_1fr_1.5rem] items-center gap-4 text-sm">
+              <span class="text-ink-2">{v}</span>
+              <span class="h-2 overflow-hidden rounded-full bg-white/8">
+                <span class="bar block h-full rounded-full" style={`width:${(n / 6) * 100}%; background:linear-gradient(90deg, ${p.glow[0]}, ${p.glow[1]})`} />
+              </span>
+              <span class="text-right tabular-nums">{n}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Mi aporte -->
+  <section class="px-6 py-24">
+    <Title title={t('Mi parte.', 'My part.')} text={t('Construí el analista y los ataques, y firmé el ground truth.', 'I built the analyst and the attacks, and signed off the ground truth.')} />
+    <div class="mx-auto mt-16 grid max-w-5xl gap-4 md:grid-cols-3">
+      {
+        work.map((w, i) => (
+          <article class="glass rounded-[2rem] p-8" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+            <h3 class="text-lg font-semibold tracking-tight">{w.area}</h3>
+            <ul class="mt-5 space-y-3">
+              {w.items.map((it) => (
+                <li class="flex gap-3 text-sm leading-relaxed text-ink-2">
+                  <span class="mt-2 h-1 w-1 shrink-0 rounded-full" style={`background:${A}`} />
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- Stack -->
+  <section class="px-6 py-20">
+    <div class="mx-auto flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
+      {stack.map((s) => <span class="chip">{s}</span>)}
+    </div>
+  </section>
+
+  <!-- Documentación -->
+  <section id="documentos" class="scroll-mt-20 px-6 py-24">
+    <Title title={t('Documentación.', 'Documentation.')} />
+    <ul class="mx-auto mt-14 max-w-3xl divide-y divide-white/8 border-y border-white/8">
+      {
+        docs.map(([name, url], i) => (
+          <li data-reveal style={`--reveal-delay:${i * 40}ms`}>
+            <a href={url} target="_blank" rel="noopener" class="group flex items-center justify-between py-5">
+              <span class="font-medium transition-transform duration-500 ease-apple group-hover:translate-x-1">{name}</span>
+              <span class="text-ink-3 transition-colors group-hover:text-ink">↗</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- Equipo -->
+  <section class="px-6 pb-28 pt-8 text-center">
+    <p class="text-sm text-ink-3" data-reveal>{t('Equipo · Inteligencia de Amenazas Cibernéticas', 'Team · Cyber Threat Intelligence')}</p>
+    <p class="mx-auto mt-3 max-w-3xl text-lg text-ink-2" data-reveal>{team.join(' · ')}</p>
+  </section>
+
+  <Next current="analyst-in-the-middle" />
+</Base>
+
+<style>
+  .node-mine {
+    background: linear-gradient(160deg, rgba(191, 90, 242, 0.26), rgba(255, 55, 95, 0.1));
+    border: 1px solid rgba(218, 143, 255, 0.55);
+    box-shadow: 0 20px 50px -20px rgba(191, 90, 242, 0.6);
+  }
+  .bar {
+    transform-origin: left;
+    transform: scaleX(0);
+    transition: transform 1.2s var(--ease-apple) 0.2s;
+  }
+  .is-visible .bar {
+    transform: none;
+  }
+  /* Las capas de defensa se encienden en orden */
+  .layer {
+    transition: border-color 0.6s var(--ease-apple), box-shadow 0.6s var(--ease-apple);
+    transition-delay: calc(var(--i) * 0.45s + 0.3s);
+  }
+  .layer .out {
+    color: var(--color-ink-3);
+    transition: color 0.6s var(--ease-apple);
+    transition-delay: calc(var(--i) * 0.45s + 0.3s);
+  }
+  .is-visible .layer {
+    border-color: rgba(218, 143, 255, 0.5);
+    box-shadow: 0 20px 50px -24px rgba(191, 90, 242, 0.55);
+  }
+  .is-visible .layer .out {
+    color: #7fd99a;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .bar { transform: none; transition: none; }
+    .layer, .layer .out { transition: none; }
+  }
+</style>

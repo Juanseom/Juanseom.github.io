@@ -1,15 +1,17 @@
 ---
 import type { Project } from '../../data/projects';
+import { useT } from '../../i18n';
 
 interface Props {
   project: Project;
 }
 const { project: p } = Astro.props;
+const t = useT(Astro.url);
 ---
 
 <section class="px-6 py-24">
   <div class="mx-auto max-w-4xl text-center">
-    <p class="text-sm font-medium" style={`color:${p.accent}`} data-reveal>El problema</p>
+    <p class="text-sm font-medium" style={`color:${p.accent}`} data-reveal>{t('El problema', 'The problem')}</p>
     <h2 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
       {p.problem.title}
     </h2>

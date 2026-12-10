@@ -3,10 +3,12 @@
  * Despliegue de LogiFlow en Azure (UML deployment), rehecho en HTML sobre el fondo oscuro.
  * Basado en docs/diagrams/06-deployment del repositorio.
  */
+import { useT } from '../../i18n';
+const t = useT(Astro.url);
 const clients = [
-  { name: 'Navegador', desc: 'Web admin del despachador' },
-  { name: 'App móvil', desc: 'Conductor · HTTPS + WSS' },
-  { name: 'Eventos externos', desc: 'Tráfico e incidentes · /webhook' },
+  { name: t('Navegador', 'Browser'), desc: t('Web admin del despachador', 'Dispatcher admin web app') },
+  { name: t('App móvil', 'Mobile app'), desc: t('Conductor · HTTPS + WSS', 'Driver · HTTPS + WSS') },
+  { name: t('Eventos externos', 'External events'), desc: t('Tráfico e incidentes · /webhook', 'Traffic and incidents · /webhook') },
 ];
 
 type Box = { name: string; port?: string; mine?: boolean };
@@ -20,25 +22,25 @@ const groups: { title: string; items: Box[]; wide?: boolean }[] = [
       { name: 'optimizer', port: ':50051' },
     ],
   },
-  { title: 'Optimización', items: [{ name: 'vroom', port: ':3000' }, { name: 'ai-predictor', port: ':5001' }] },
-  { title: 'Datos', items: [{ name: 'postgres', port: ':5432' }, { name: 'redis', port: ':6379' }] },
-  { title: 'Automatización', items: [{ name: 'n8n', port: ':5678' }, { name: 'openclaw', port: ':18789' }] },
+  { title: t('Optimización', 'Optimization'), items: [{ name: 'vroom', port: ':3000' }, { name: 'ai-predictor', port: ':5001' }] },
+  { title: t('Datos', 'Data'), items: [{ name: 'postgres', port: ':5432' }, { name: 'redis', port: ':6379' }] },
+  { title: t('Automatización', 'Automation'), items: [{ name: 'n8n', port: ':5678' }, { name: 'openclaw', port: ':18789' }] },
 ];
 
-const network = ['NSG · 22, 80, 443, 3001, 3002', 'IP pública', 'NIC', 'Disco del SO'];
+const network = ['NSG · 22, 80, 443, 3001, 3002', t('IP pública', 'Public IP'), 'NIC', t('Disco del SO', 'OS disk')];
 
 const externals = [
-  { name: 'Google OAuth', desc: 'Inicio de sesión' },
-  { name: 'Google Maps', desc: 'Geocodificación y rutas' },
-  { name: 'Firebase Messaging', desc: 'Push al conductor' },
-  { name: 'Telegram · Slack · Email', desc: 'Alertas a operaciones' },
+  { name: 'Google OAuth', desc: t('Inicio de sesión', 'Sign-in') },
+  { name: 'Google Maps', desc: t('Geocodificación y rutas', 'Geocoding and routes') },
+  { name: 'Firebase Messaging', desc: t('Push al conductor', 'Push to the driver') },
+  { name: 'Telegram · Slack · Email', desc: t('Alertas a operaciones', 'Alerts to operations') },
 ];
 ---
 
 <div class="mx-auto grid max-w-6xl items-stretch lg:grid-cols-[11rem_2rem_1fr_2rem_11rem]" style="--wire:#64D2FF">
   <!-- Clientes -->
   <div class="flex flex-col justify-center gap-2.5">
-    <p class="diagram-label text-center lg:text-left">Clientes</p>
+    <p class="diagram-label text-center lg:text-left">{t('Clientes', 'Clients')}</p>
     {
       clients.map((c) => (
         <div class="glass rounded-2xl px-4 py-3">
@@ -55,7 +57,7 @@ const externals = [
   <div class="rounded-[2rem] border border-dashed border-[#0A84FF]/40 p-4 sm:p-5">
     <div class="flex flex-wrap items-baseline justify-between gap-2">
       <p class="diagram-label !text-[#64A8FF]">Azure for Students</p>
-      <p class="text-[0.7rem] text-ink-3">Grupo de recursos logiflow-rg · East US 2</p>
+      <p class="text-[0.7rem] text-ink-3">{t('Grupo de recursos', 'Resource group')} logiflow-rg · East US 2</p>
     </div>
 
     <div class="mt-3 grid gap-3 md:grid-cols-[1fr_13rem]">
@@ -88,10 +90,10 @@ const externals = [
       <div class="flex flex-col gap-3">
         <div class="glass rounded-2xl px-4 py-3">
           <p class="text-sm font-semibold">Storage Account</p>
-          <p class="diagram-desc">Sitio estático con la web admin en Angular (PWA)</p>
+          <p class="diagram-desc">{t('Sitio estático con la web admin en Angular (PWA)', 'Static site with the Angular admin web app (PWA)')}</p>
         </div>
         <div class="rounded-2xl border border-white/8 p-3">
-          <p class="mb-2 text-[0.66rem] uppercase tracking-[0.16em] text-ink-3">Red virtual</p>
+          <p class="mb-2 text-[0.66rem] uppercase tracking-[0.16em] text-ink-3">{t('Red virtual', 'Virtual network')}</p>
           <div class="flex flex-wrap gap-1.5">
             {network.map((n) => <span class="rounded-lg bg-white/6 px-2 py-1 text-[0.7rem] text-ink-2">{n}</span>)}
           </div>
@@ -104,7 +106,7 @@ const externals = [
 
   <!-- Externos -->
   <div class="flex flex-col justify-center gap-2 rounded-[1.75rem] border border-dashed border-white/12 p-3">
-    <p class="diagram-label text-center lg:text-left">Servicios externos</p>
+    <p class="diagram-label text-center lg:text-left">{t('Servicios externos', 'External services')}</p>
     {
       externals.map((e) => (
         <div class="glass rounded-xl px-3.5 py-2.5">
