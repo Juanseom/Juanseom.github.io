@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/case/Hero.astro';
 import Title from '../../components/case/Title.astro';
+import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import PipelineDiagram from '../../components/securedeps/PipelineDiagram.astro';
 import { featured } from '../../data/projects';
@@ -37,6 +38,8 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'María Paula Rodrí
 
 <Base title="SecureDeps · Sebastián Ortega" description="Pipeline de CI/CD que encuentra dependencias vulnerables y abre la corrección automáticamente.">
   <Hero project={p} logo="/projects/securedeps/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} />
+
+  <Problem project={p} />
 
   <!-- Cómo funciona -->
   <section class="px-6 py-24">

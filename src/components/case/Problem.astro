@@ -1,0 +1,20 @@
+---
+import type { Project } from '../../data/projects';
+
+interface Props {
+  project: Project;
+}
+const { project: p } = Astro.props;
+---
+
+<section class="px-6 py-24">
+  <div class="mx-auto max-w-4xl text-center">
+    <p class="text-sm font-medium" style={`color:${p.accent}`} data-reveal>El problema</p>
+    <h2 class="mt-4 text-4xl font-semibold leading-[1.08] tracking-[-0.045em] sm:text-6xl" data-reveal style="--reveal-delay:80ms">
+      {p.problem.title}
+    </h2>
+    <p class="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:140ms">
+      {p.problem.text}
+    </p>
+  </div>
+</section>

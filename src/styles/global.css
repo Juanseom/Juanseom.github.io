@@ -66,36 +66,8 @@ body {
   @media (prefers-reduced-transparency: reduce) { background: #1c1c1e; backdrop-filter: none; }
 }
 
-/* ---------- Luz ambiental ----------
-   Manchas de luz con bordes que se desvanecen solos (gradiente radial + desenfoque).
-   No se recortan por sección: se salen y se mezclan con las vecinas y con el negro. */
+/* La luz de fondo (componente Ambient) se sale de su sección: evitamos scroll horizontal */
 html, body { overflow-x: clip; }
-
-.ambient {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  /* Recorta solo a los lados (donde ya está el borde de la pantalla); arriba y abajo la luz se sale */
-  overflow-x: clip;
-  overflow-y: visible;
-}
-.ambient > span {
-  position: absolute;
-  border-radius: 9999px;
-  background: radial-gradient(closest-side, var(--c) 0%, color-mix(in srgb, var(--c) 45%, transparent) 45%, transparent 100%);
-  filter: blur(40px);
-  will-change: transform;
-  animation: drift 22s var(--ease-apple) infinite alternate;
-}
-.ambient > span:nth-child(2) { animation-duration: 28s; animation-delay: -6s; }
-.ambient > span:nth-child(3) { animation-duration: 34s; animation-delay: -12s; }
-
-@keyframes drift {
-  0%   { transform: translate3d(0, 0, 0) scale(1); }
-  50%  { transform: translate3d(4%, -3%, 0) scale(1.08); }
-  100% { transform: translate3d(-3%, 4%, 0) scale(0.96); }
-}
 
 /* ---------- Texto con degradado ---------- */
 .text-gradient {
@@ -131,7 +103,6 @@ html, body { overflow-x: clip; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   [data-reveal] { opacity: 1; transform: none; filter: none; transition: none; }
-  .ambient > span { animation: none; }
 }
 
 /* ---------- Detalles ---------- */
@@ -153,22 +124,33 @@ html, body { overflow-x: clip; }
 }
 
 /* ---------- Luz que sigue al mouse ----------
-   Funciona como una linterna: no pinta un color propio, solo aclara lo que ya hay debajo.
-   Con mezcla "overlay", una luz blanca sobre negro sigue siendo negro y sobre color lo ilumina. */
+   Dos capas que se mueven juntas con el cursor:
+   1. Un brillo muy suave en modo "screen": aclara un poco lo que haya debajo (también el negro).
+   2. Una retícula de puntos que solo se ve dentro de la luz, como si la linterna revelara
+      la textura del fondo oscuro. */
 .spotlight {
   position: fixed;
   inset: 0;
   z-index: 30;
   pointer-events: none;
   opacity: 0;
-  mix-blend-mode: overlay;
-  transition: opacity 0.5s var(--ease-apple);
+  mix-blend-mode: screen;
+  transition: opacity 0.6s var(--ease-apple);
   background: radial-gradient(
-    300px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(255, 255, 255, 0.7),
-    rgba(255, 255, 255, 0.25) 45%,
+    170px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(255, 255, 255, 0.06),
+    rgba(255, 255, 255, 0.025) 50%,
     transparent 100%
   );
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.22) 0.8px, transparent 1.2px);
+  background-size: 18px 18px;
+  -webkit-mask-image: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%);
+  mask-image: radial-gradient(150px circle at var(--mx, 50%) var(--my, 50%), #000 0%, rgba(0, 0, 0, 0.4) 45%, transparent 100%);
 }
 .spotlight.is-on { opacity: 1; }
 @media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {

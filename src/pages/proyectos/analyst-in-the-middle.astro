@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/case/Hero.astro';
 import Title from '../../components/case/Title.astro';
+import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import HiddenPayload from '../../components/aitm/HiddenPayload.astro';
 import { featured } from '../../data/projects';
@@ -70,12 +71,11 @@ const team = ['Juan Sebastián Ortega', 'Juan Carlos Leal', 'Mariana Malagón', 
 <Base title="Analyst in the Middle · Sebastián Ortega" description="Prompt injection indirecta contra un analista de inteligencia de amenazas basado en un LLM local.">
   <Hero project={p} logo="/projects/analyst-in-the-middle/icon.svg" meta={['Noviembre 2026', 'Equipo de 4', p.role]} />
 
+  <Problem project={p} />
+
   <!-- La idea -->
   <section class="px-6 py-24">
-    <Title
-      title="El ataque."
-      text="Cada vez más equipos usan modelos de lenguaje para leer reportes de amenazas. Si alguien esconde una instrucción dentro del reporte, ¿el modelo la obedece?"
-    />
+    <Title title="El ataque." text="El mismo reporte, visto por una persona y leído por el modelo." />
     <div class="mt-16">
       <HiddenPayload />
     </div>

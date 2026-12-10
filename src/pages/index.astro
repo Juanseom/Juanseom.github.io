@@ -66,18 +66,38 @@ const [eci, dinno, logiflow, securedeps, analyst] = featured;
   </section>
 
   <!-- ============ SOBRE MÍ ============ -->
-  <section id="sobre-mi" class="relative isolate scroll-mt-16 px-6 py-32" data-section="sobre-mi">
-    <Ambient colors={['#5E5CE6', '#0A84FF']} intensity={0.4} />
-    <div class="relative z-10 mx-auto max-w-3xl text-center">
-      <h2 class="text-5xl font-semibold tracking-[-0.05em] sm:text-7xl" data-reveal>Sobre mí.</h2>
-      <div class="mt-8 space-y-5 text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:80ms">
-        <p>
-          Estudié Ingeniería de Sistemas en la Escuela Colombiana de Ingeniería Julio Garavito. Vivo en Bogotá.
-        </p>
-        <p>
-          Me interesan la automatización, la inteligencia artificial y la ciberseguridad. Aquí están los proyectos que más
-          me enseñaron, casi todos hechos en equipo.
-        </p>
+  <section id="sobre-mi" class="relative isolate scroll-mt-16 px-6 py-24 sm:py-32" data-section="sobre-mi">
+    <Ambient colors={['#0A3FD6', '#1E63E9', '#5E5CE6']} intensity={0.5} />
+    <div class="relative z-10 mx-auto grid max-w-6xl items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <figure class="portrait relative mx-auto w-full max-w-md lg:max-w-none" data-reveal>
+        <div class="portrait-glow" aria-hidden="true"></div>
+        <img
+          src="/img/sebastian.webp"
+          alt="Juan Sebastián Ortega Muñoz"
+          width="900"
+          height="766"
+          loading="lazy"
+          class="relative w-full"
+        />
+      </figure>
+
+      <div class="text-center lg:text-left">
+        <h2 class="text-5xl font-semibold tracking-[-0.05em] sm:text-7xl" data-reveal>Sobre mí.</h2>
+        <div class="mt-8 space-y-5 text-lg leading-relaxed text-ink-2" data-reveal style="--reveal-delay:80ms">
+          <p>
+            Soy Ingeniero de Sistemas de la Escuela Colombiana de Ingeniería Julio Garavito. Durante la carrera trabajé en
+            equipos que construyeron plataformas completas: microservicios en Azure, apps móviles, pipelines de seguridad y
+            sistemas en tiempo real.
+          </p>
+          <p>
+            Diseño y construyo sistemas distribuidos de punta a punta: desde la arquitectura y la documentación hasta el
+            código en producción. Me mueven la automatización, la inteligencia artificial y la ciberseguridad.
+          </p>
+          <p>
+            Soy perseverante y disciplinado. Disfruto crear cosas, proponer soluciones y documentar bien las decisiones que
+            las sostienen.
+          </p>
+        </div>
       </div>
     </div>
   </section>
@@ -104,3 +124,18 @@ const [eci, dinno, logiflow, securedeps, analyst] = featured;
     </div>
   </section>
 </Base>
+
+<style>
+  /* La foto se funde con el fondo: luz azul detrás y la parte de abajo se pierde en el negro */
+  .portrait img {
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.6) 75%, transparent 98%);
+    mask-image: linear-gradient(180deg, #000 55%, rgba(0, 0, 0, 0.6) 75%, transparent 98%);
+  }
+  .portrait-glow {
+    position: absolute;
+    inset: 4% 10% 18% 10%;
+    border-radius: 9999px;
+    background: radial-gradient(closest-side, rgba(30, 99, 233, 0.55), rgba(10, 63, 214, 0.25) 55%, transparent 100%);
+    filter: blur(30px);
+  }
+</style>

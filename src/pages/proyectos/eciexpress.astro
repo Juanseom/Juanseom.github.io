@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Hero from '../../components/case/Hero.astro';
 import Title from '../../components/case/Title.astro';
+import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import ArchitectureDiagram from '../../components/eciexpress/ArchitectureDiagram.astro';
 import { featured } from '../../data/projects';
@@ -85,6 +86,8 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Esteban Aguilera', 
 
 <Base title="ECIEXPRESS · Sebastián Ortega" description="Pedidos y pagos anticipados para las tiendas de la Escuela Colombiana de Ingeniería.">
   <Hero project={p} logo="/projects/eciexpress/mark.svg" meta={['Junio – julio 2026', 'Equipo de 5', p.role]} />
+
+  <Problem project={p} />
 
   <!-- Cómo funciona -->
   <section class="px-6 py-24">
