@@ -3,15 +3,14 @@
 const steps = [
   { name: 'Evento de tráfico', tech: 'Webhook externo' },
   { name: 'Automatización', tech: 'n8n' },
-  { name: 'API Gateway', tech: 'NestJS · JWT', mine: true },
-  { name: 'Optimizador', tech: 'gRPC' },
+  { name: 'API Gateway', tech: 'NestJS · HTTPS + JWT', mine: true },
+  { name: 'Optimizador', tech: 'gRPC · guarda las rutas en Redis' },
   { name: 'Motor VRP', tech: 'VROOM + predictor de tráfico' },
-  { name: 'Rutas activas', tech: 'Redis' },
-  { name: 'Tiempo real', tech: 'Socket.IO' },
+  { name: 'Tiempo real', tech: 'Socket.IO · lo publica el Gateway' },
 ];
 const ends = [
   { name: 'Despachador', tech: 'Mapa en vivo · web' },
-  { name: 'Conductor', tech: 'App Android · push' },
+  { name: 'Conductor', tech: 'App Android · push con Firebase' },
 ];
 ---
 

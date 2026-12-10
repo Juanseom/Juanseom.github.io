@@ -5,7 +5,7 @@ import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import FlowDiagram from '../../components/logiflow/FlowDiagram.astro';
-import ContextDiagram from '../../components/logiflow/ContextDiagram.astro';
+import DeploymentDiagram from '../../components/logiflow/DeploymentDiagram.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'logiflow')!;
@@ -23,7 +23,7 @@ const services = [
   ['VROOM', 'Motor que resuelve el problema de ruteo de vehículos.'],
   ['Predictor de tráfico', 'Modelo en Python que ajusta los tiempos por corredor.'],
   ['Tiempo real', 'Socket.IO con salas por flota y por vehículo.'],
-  ['Automatización', 'n8n recibe los eventos externos y envía alertas.'],
+  ['Automatización', 'n8n y OpenClaw reciben los eventos externos y envían las alertas.'],
 ];
 
 const work = [
@@ -106,7 +106,7 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
 
   <!-- Servicios -->
   <section class="px-6 py-24">
-    <Title title="Arquitectura." text="Microservicios en contenedores, desplegados en Azure con Terraform." />
+    <Title title="Arquitectura." text="Microservicios en contenedores con Docker Compose, sobre una máquina virtual en Azure creada con Terraform." />
     <div class="mx-auto mt-16 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
       {
         services.map(([t, d], i) => (
@@ -117,9 +117,9 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
         ))
       }
     </div>
-    <p class="mt-20 text-center text-sm text-ink-3" data-reveal>Contexto del sistema</p>
+    <p class="mt-20 text-center text-sm text-ink-3" data-reveal>Despliegue en Azure</p>
     <div class="mt-6" data-reveal>
-      <ContextDiagram />
+      <DeploymentDiagram />
     </div>
   </section>
 

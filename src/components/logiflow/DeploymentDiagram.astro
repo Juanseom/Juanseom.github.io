@@ -1,0 +1,125 @@
+---
+/**
+ * Despliegue de LogiFlow en Azure (UML deployment), rehecho en HTML sobre el fondo oscuro.
+ * Basado en docs/diagrams/06-deployment del repositorio.
+ */
+const clients = [
+  { name: 'Navegador', desc: 'Web admin del despachador' },
+  { name: 'App móvil', desc: 'Conductor · HTTPS + WSS' },
+  { name: 'Eventos externos', desc: 'Tráfico e incidentes · /webhook' },
+];
+
+type Box = { name: string; port?: string; mine?: boolean };
+const groups: { title: string; items: Box[]; wide?: boolean }[] = [
+  { title: 'Ingress', items: [{ name: 'nginx', port: ':80 · :443' }, { name: 'certbot' }] },
+  {
+    title: 'Core backend',
+    items: [
+      { name: 'gateway', port: ':3002', mine: true },
+      { name: 'realtime', port: ':3001' },
+      { name: 'optimizer', port: ':50051' },
+    ],
+  },
+  { title: 'Optimización', items: [{ name: 'vroom', port: ':3000' }, { name: 'ai-predictor', port: ':5001' }] },
+  { title: 'Datos', items: [{ name: 'postgres', port: ':5432' }, { name: 'redis', port: ':6379' }] },
+  { title: 'Automatización', items: [{ name: 'n8n', port: ':5678' }, { name: 'openclaw', port: ':18789' }] },
+];
+
+const network = ['NSG · 22, 80, 443, 3001, 3002', 'IP pública', 'NIC', 'Disco del SO'];
+
+const externals = [
+  { name: 'Google OAuth', desc: 'Inicio de sesión' },
+  { name: 'Google Maps', desc: 'Geocodificación y rutas' },
+  { name: 'Firebase Messaging', desc: 'Push al conductor' },
+  { name: 'Telegram · Slack · Email', desc: 'Alertas a operaciones' },
+];
+---
+
+<div class="mx-auto grid max-w-6xl items-stretch lg:grid-cols-[11rem_2rem_1fr_2rem_11rem]" style="--wire:#64D2FF">
+  <!-- Clientes -->
+  <div class="flex flex-col justify-center gap-2.5">
+    <p class="diagram-label text-center lg:text-left">Clientes</p>
+    {
+      clients.map((c) => (
+        <div class="glass rounded-2xl px-4 py-3">
+          <p class="text-sm font-semibold">{c.name}</p>
+          <p class="diagram-desc">{c.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="wire wire--auto my-2 lg:my-0" aria-hidden="true"><i></i></div>
+
+  <!-- Azure -->
+  <div class="rounded-[2rem] border border-dashed border-[#0A84FF]/40 p-4 sm:p-5">
+    <div class="flex flex-wrap items-baseline justify-between gap-2">
+      <p class="diagram-label !text-[#64A8FF]">Azure for Students</p>
+      <p class="text-[0.7rem] text-ink-3">Grupo de recursos logiflow-rg · East US 2</p>
+    </div>
+
+    <div class="mt-3 grid gap-3 md:grid-cols-[1fr_13rem]">
+      <!-- VM -->
+      <div class="rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <p class="text-sm font-semibold">VM logiflow-backend</p>
+          <p class="text-[0.7rem] text-ink-3">Docker Compose</p>
+        </div>
+        <div class="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 xl:grid-cols-3">
+          {
+            groups.map((g) => (
+              <div class="rounded-2xl border border-white/8 bg-black/20 p-2.5">
+                <p class="mb-2 text-[0.66rem] uppercase tracking-[0.16em] text-ink-3">{g.title}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  {g.items.map((it) => (
+                    <span class:list={['rounded-lg px-2 py-1 text-[0.72rem] leading-tight', it.mine ? 'mine' : 'bg-white/8']}>
+                      <span class="font-medium">{it.name}</span>
+                      {it.port && <span class="ml-1 font-mono text-[0.64rem] text-ink-3">{it.port}</span>}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+
+      <!-- Storage + red -->
+      <div class="flex flex-col gap-3">
+        <div class="glass rounded-2xl px-4 py-3">
+          <p class="text-sm font-semibold">Storage Account</p>
+          <p class="diagram-desc">Sitio estático con la web admin en Angular (PWA)</p>
+        </div>
+        <div class="rounded-2xl border border-white/8 p-3">
+          <p class="mb-2 text-[0.66rem] uppercase tracking-[0.16em] text-ink-3">Red virtual</p>
+          <div class="flex flex-wrap gap-1.5">
+            {network.map((n) => <span class="rounded-lg bg-white/6 px-2 py-1 text-[0.7rem] text-ink-2">{n}</span>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wire wire--auto my-2 lg:my-0" aria-hidden="true"><i></i></div>
+
+  <!-- Externos -->
+  <div class="flex flex-col justify-center gap-2 rounded-[1.75rem] border border-dashed border-white/12 p-3">
+    <p class="diagram-label text-center lg:text-left">Servicios externos</p>
+    {
+      externals.map((e) => (
+        <div class="glass rounded-xl px-3.5 py-2.5">
+          <p class="text-[0.82rem] font-semibold">{e.name}</p>
+          <p class="diagram-desc !text-[0.7rem]">{e.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .mine {
+    background: rgba(100, 210, 255, 0.22);
+    color: #c9efff;
+    box-shadow: inset 0 0 0 1px rgba(100, 210, 255, 0.6);
+  }
+</style>
