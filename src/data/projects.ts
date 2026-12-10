@@ -139,6 +139,11 @@ export const others: MiniProject[] = [
     url: 'https://github.com/Juanseom/ecotrack-vibecoding',
   },
   {
+    name: 'UrbanStyle',
+    description: 'IA para una tienda de moda: rutas con A*, precios con aprendizaje por refuerzo y GANs.',
+    url: 'https://github.com/Eliza-05/urbanstyle-aida/tree/develop',
+  },
+  {
     name: 'RAG con LangChain',
     description: 'Preguntas sobre documentos con Pinecone y Gemini.',
     url: 'https://github.com/Juanseom/rag-langchain-pinecone',

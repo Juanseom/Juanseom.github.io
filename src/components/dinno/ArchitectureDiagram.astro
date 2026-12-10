@@ -1,0 +1,114 @@
+---
+/**
+ * Arquitectura de DiNNo en Azure, rehecha en HTML para que viva sobre el fondo oscuro.
+ * Basada en el diagrama del repositorio del backend.
+ */
+const modules = [
+  'Identidad y acceso',
+  'Operación del restaurante',
+  'Reservas y check-in',
+  'Búsqueda y disponibilidad',
+  'Notificaciones',
+  'Informe con IA',
+];
+const resources = [
+  { name: 'PostgreSQL Flexible', desc: 'Principal + réplica en espera' },
+  { name: 'Redis administrado', desc: 'Pub/Sub de WebSocket entre réplicas' },
+  { name: 'Key Vault', desc: 'Secretos del backend' },
+  { name: 'Container Registry', desc: 'Imágenes del backend' },
+  { name: 'Log Analytics', desc: 'Logs, métricas y alertas' },
+];
+const externals = [
+  { name: 'Firebase', desc: 'Autenticación y notificaciones push' },
+  { name: 'Google Maps', desc: 'Mapas y geocodificación' },
+  { name: 'Claude API', desc: 'Informe semanal con IA' },
+];
+---
+
+<div class="dinno-arch mx-auto grid max-w-6xl items-stretch gap-0 lg:grid-cols-[12rem_2.5rem_1fr_2.5rem_12rem]" style="--wire:#FF8456">
+  <!-- Clientes -->
+  <div class="flex flex-col justify-center gap-3">
+    <p class="diagram-label text-center lg:text-left">Clientes</p>
+    <div class="node-mine rounded-2xl px-4 py-4">
+      <div class="flex items-baseline justify-between gap-2">
+        <p class="text-sm font-semibold">App móvil</p>
+        <p class="text-[0.6rem] font-semibold uppercase tracking-wider text-[#FF8456]">Mi parte</p>
+      </div>
+      <p class="diagram-desc">Comensal · Android e iOS · React Native</p>
+    </div>
+    <div class="glass rounded-2xl px-4 py-4">
+      <p class="text-sm font-semibold">Plataforma web</p>
+      <p class="diagram-desc">Restaurante y administrador · React + Vite en Static Web Apps</p>
+    </div>
+  </div>
+
+  <div class="wire wire--auto my-2 lg:my-0" aria-hidden="true"><i></i></div>
+
+  <!-- Azure -->
+  <div class="rounded-[2rem] border border-dashed border-[#0A84FF]/40 p-4 sm:p-5">
+    <p class="diagram-label !text-[#64A8FF]">Microsoft Azure</p>
+
+    <div class="mt-3 rounded-3xl border border-white/10 bg-white/[0.03] p-4">
+      <p class="text-sm font-semibold">Azure Container Apps</p>
+      <p class="diagram-desc">Backend en NestJS · monolito modular</p>
+      <div class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3">
+        {
+          modules.map((m) => (
+            <div class="module rounded-xl px-3 py-2.5 text-center text-[0.78rem] font-medium leading-tight">{m}</div>
+          ))
+        }
+      </div>
+      <div class="mt-2 rounded-xl border border-white/8 px-3 py-2 text-center text-[0.75rem] text-ink-2">
+        Eventos entre módulos con EventEmitter2
+      </div>
+      <div class="mt-2 flex items-center justify-center gap-2 rounded-xl border border-white/8 px-3 py-2 text-[0.75rem] text-ink-2">
+        <span>Escalado automático</span>
+        <span class="flex gap-1" aria-hidden="true">
+          <span class="h-2 w-5 rounded-full bg-white/20"></span>
+          <span class="h-2 w-5 rounded-full bg-white/20"></span>
+          <span class="h-2 w-5 rounded-full bg-white/10"></span>
+        </span>
+      </div>
+    </div>
+
+    <div class="wire" aria-hidden="true"><i></i></div>
+
+    <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+      {
+        resources.map((r) => (
+          <div class="glass rounded-xl px-3 py-3 text-center">
+            <p class="text-[0.8rem] font-semibold leading-tight">{r.name}</p>
+            <p class="diagram-desc !text-[0.7rem]">{r.desc}</p>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+
+  <div class="wire wire--auto my-2 lg:my-0" aria-hidden="true"><i></i></div>
+
+  <!-- Externos -->
+  <div class="flex flex-col justify-center gap-3 rounded-[2rem] border border-dashed border-white/12 p-3">
+    <p class="diagram-label text-center lg:text-left">Servicios externos</p>
+    {
+      externals.map((e) => (
+        <div class="glass rounded-2xl px-4 py-3">
+          <p class="text-sm font-semibold">{e.name}</p>
+          <p class="diagram-desc">{e.desc}</p>
+        </div>
+      ))
+    }
+  </div>
+</div>
+
+<style>
+  .node-mine {
+    background: linear-gradient(160deg, rgba(244, 105, 53, 0.26), rgba(28, 106, 110, 0.14));
+    border: 1px solid rgba(255, 132, 86, 0.55);
+    box-shadow: 0 20px 50px -20px rgba(244, 105, 53, 0.6);
+  }
+  .module {
+    background: linear-gradient(160deg, rgba(244, 105, 53, 0.14), rgba(28, 106, 110, 0.14));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+</style>

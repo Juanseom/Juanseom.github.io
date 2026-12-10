@@ -5,6 +5,7 @@ import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import FlowDiagram from '../../components/logiflow/FlowDiagram.astro';
+import ContextDiagram from '../../components/logiflow/ContextDiagram.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'logiflow')!;
@@ -116,9 +117,10 @@ const team = ['Juan Sebastián Ortega', 'Andersson Sánchez', 'Cristian Pedraza'
         ))
       }
     </div>
-    <figure class="mx-auto mt-12 max-w-6xl overflow-hidden rounded-[2rem] bg-white p-4 sm:p-8" data-reveal>
-      <img src="/projects/logiflow/contexto.webp" alt="Diagrama de contexto C4 de LogiFlow" width="1690" height="904" loading="lazy" class="w-full" />
-    </figure>
+    <p class="mt-20 text-center text-sm text-ink-3" data-reveal>Contexto del sistema</p>
+    <div class="mt-6" data-reveal>
+      <ContextDiagram />
+    </div>
   </section>
 
   <!-- Mi aporte -->

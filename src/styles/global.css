@@ -183,3 +183,67 @@ html, body { overflow-x: clip; }
   overflow: hidden;
   background: #111;
 }
+
+/* ---------- Conexiones de los diagramas ----------
+   Una línea fina con un pulso de luz que la recorre (los datos fluyendo).
+   .wire       vertical
+   .wire--h    horizontal
+   .wire--auto vertical en celular, horizontal desde pantallas grandes */
+.wire {
+  position: relative;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 2px;
+  height: 1.75rem;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.14);
+}
+.wire > i {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent, var(--wire, #fff), transparent);
+  animation: wire-v 1.7s var(--ease-move) infinite;
+}
+.wire--h {
+  width: 100%;
+  min-width: 1.5rem;
+  height: 2px;
+  margin: 0;
+  align-self: center;
+}
+.wire--h > i {
+  background: linear-gradient(90deg, transparent, var(--wire, #fff), transparent);
+  animation-name: wire-h;
+}
+@media (min-width: 1024px) {
+  .wire--auto {
+    width: 100%;
+    min-width: 1.5rem;
+    height: 2px;
+    margin: 0;
+    align-self: center;
+  }
+  .wire--auto > i {
+    background: linear-gradient(90deg, transparent, var(--wire, #fff), transparent);
+    animation-name: wire-h;
+  }
+}
+@keyframes wire-v { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
+@keyframes wire-h { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .wire > i { display: none; }
+}
+
+/* Etiquetas y nodos compartidos por los diagramas */
+.diagram-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+.diagram-desc {
+  margin-top: 0.2rem;
+  font-size: 0.76rem;
+  line-height: 1.35;
+  color: var(--color-ink-2);
+}

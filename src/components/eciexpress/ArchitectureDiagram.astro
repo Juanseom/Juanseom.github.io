@@ -23,7 +23,7 @@ const externals = [
 ];
 ---
 
-<div class="arch grid gap-6 lg:grid-cols-[1fr_17rem]">
+<div class="arch grid gap-6 lg:grid-cols-[1fr_17rem]" style="--wire:#FFCC4D">
   <div class="flex flex-col items-stretch">
     <!-- Capa de entrada -->
     <div class="node glass rounded-2xl px-5 py-4 text-center">
@@ -65,7 +65,7 @@ const externals = [
       </div>
     </div>
 
-    <div class="wire wire-both" aria-hidden="true"><i></i></div>
+    <div class="wire" aria-hidden="true"><i></i></div>
 
     <div class="node bus rounded-2xl px-5 py-4 text-center">
       <p class="node-kicker">Comunicación asíncrona</p>
@@ -126,31 +126,4 @@ const externals = [
     border: 1px solid rgba(255, 204, 77, 0.25);
   }
 
-  /* Cables con un pulso de luz que viaja (los datos fluyendo) */
-  .wire {
-    position: relative;
-    height: 2.25rem;
-    margin: 0 auto;
-    width: 2px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.22), rgba(255, 255, 255, 0.05));
-    overflow: hidden;
-  }
-  .wire i {
-    position: absolute;
-    left: 0;
-    width: 2px;
-    height: 40%;
-    background: linear-gradient(180deg, transparent, #ffcc4d, transparent);
-    animation: flow 1.8s var(--ease-move) infinite;
-  }
-  .wire-both i {
-    animation-direction: alternate;
-  }
-  @keyframes flow {
-    from { top: -40%; }
-    to { top: 100%; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .wire i { animation: none; display: none; }
-  }
 </style>

@@ -4,6 +4,7 @@ import Hero from '../../components/case/Hero.astro';
 import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
+import ArchitectureDiagram from '../../components/dinno/ArchitectureDiagram.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'dinno')!;
@@ -15,7 +16,6 @@ const steps = [
   { title: 'Llegas', text: 'El restaurante valida tu código QR al entrar.' },
 ];
 
-const modules = ['Identidad y acceso', 'Operación del restaurante', 'Reservas y check-in', 'Búsqueda y disponibilidad', 'Notificaciones', 'Informe con IA'];
 
 const work = [
   {
@@ -100,19 +100,9 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   <!-- Arquitectura -->
   <section id="arquitectura" class="scroll-mt-20 px-6 py-24">
     <Title title="Arquitectura." text="Un monolito modular en NestJS, desplegado en Azure. La app móvil y la web consumen la misma API." />
-    <div class="mx-auto mt-12 flex max-w-4xl flex-wrap justify-center gap-2" data-reveal>
-      {modules.map((m) => <span class="chip">{m}</span>)}
+    <div class="mt-16" data-reveal>
+      <ArchitectureDiagram />
     </div>
-    <figure class="mx-auto mt-12 max-w-6xl overflow-hidden rounded-[2rem] bg-white p-4 sm:p-8" data-reveal>
-      <img
-        src="/projects/dinno/arquitectura-azure.webp"
-        alt="Diagrama de la arquitectura de DiNNo en Azure"
-        width="2000"
-        height="908"
-        loading="lazy"
-        class="w-full"
-      />
-    </figure>
   </section>
 
   <!-- Pantallas -->
