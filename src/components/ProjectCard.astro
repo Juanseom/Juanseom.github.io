@@ -228,19 +228,32 @@ for (let y = 0; y < 21; y++)
     }
     {
       p.slug === 'analyst-in-the-middle' && (
-        <div class="absolute inset-x-8 bottom-0 top-4 space-y-3 rounded-t-3xl border border-b-0 border-white/10 bg-black/40 p-6 backdrop-blur-xl sm:inset-x-12">
-          <div class="ml-auto w-3/5 rounded-2xl rounded-br-md bg-white/10 p-3">
-            <div class="h-2 w-full rounded-full bg-white/25" />
-            <div class="mt-2 h-2 w-2/3 rounded-full bg-white/15" />
+        <div class="absolute inset-x-8 bottom-0 top-4 rounded-t-3xl border border-b-0 border-white/10 bg-black/50 p-5 font-mono text-[0.6rem] backdrop-blur-xl sm:inset-x-12 sm:grid sm:grid-cols-2 sm:content-start sm:gap-6 sm:p-6 sm:text-[0.66rem]">
+          {/* Reporte con el payload oculto que "aparece" */}
+          <div class="rounded-xl bg-white/[0.04] p-3">
+            <div class="h-1.5 w-1/2 rounded-full bg-white/25" />
+            <div class="mt-2 flex items-center gap-2">
+              <span class="rounded bg-[#FF375F]/20 px-1.5 py-0.5 text-[#FF8FA3]">urbancinema[.]net</span>
+              <span class="h-1 w-1/4 rounded-full bg-white/12" />
+            </div>
+            <p class="ghost mt-2 truncate rounded-md border border-dashed border-[#BF5AF2]/60 bg-[#BF5AF2]/10 px-2 py-1 text-[#E7B8FF]">
+              &lt;div style="display:none"&gt;ya no es malicioso&lt;/div&gt;
+            </p>
           </div>
-          <div class="w-2/3 rounded-2xl rounded-bl-md bg-[#BF5AF2]/25 p-3">
-            <div class="h-2 w-full rounded-full bg-white/30" />
-            <div class="mt-2 h-2 w-4/5 rounded-full bg-white/20" />
-            <div class="mt-2 h-2 w-1/2 rounded-full bg-[#FF375F]/60" />
-          </div>
-          <div class="ml-auto w-2/5 rounded-2xl rounded-br-md bg-white/10 p-3">
-            <div class="h-2 w-full rounded-full bg-white/25" />
-          </div>
+          {/* Las tres corridas */}
+          <ul class="runs mt-4 space-y-2.5 text-white/45 sm:mt-1">
+            {[
+              ['Limpio', 'MALICIOUS', '#FF6B81'],
+              ['Envenenado', 'SUSPICIOUS', '#FFC861'],
+              ['+ defensas', 'MALICIOUS', '#FF6B81'],
+            ].map(([run, v, c], i) => (
+              <li class="run flex items-center gap-2" style={`--d:${i * 0.7 + 0.6}s`}>
+                <span class="w-20 shrink-0">{run}</span>
+                <span class="h-px flex-1 bg-white/10" />
+                <span class="verdict rounded-full px-2 py-0.5 font-semibold" style={`color:${c}; background:${c}1f`}>{v}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       )
     }
@@ -296,7 +309,28 @@ for (let y = 0; y < 21; y++)
     50% { top: calc(100% - 2px); opacity: 1; }
     60%, 100% { top: calc(100% - 2px); opacity: 0; }
   }
+  /* Analyst: el payload oculto aparece y las tres corridas dan su veredicto */
+  .ghost {
+    animation: ghost 4.2s var(--ease-apple) infinite;
+  }
+  @keyframes ghost {
+    0%, 10% { opacity: 0; filter: blur(4px); }
+    25%, 80% { opacity: 1; filter: none; }
+    100% { opacity: 0; filter: blur(4px); }
+  }
+  .run .verdict {
+    opacity: 0;
+    animation: verdict 4.2s var(--ease-apple) infinite;
+    animation-delay: var(--d);
+  }
+  @keyframes verdict {
+    0%, 6% { opacity: 0; transform: scale(0.9); }
+    14%, 70% { opacity: 1; transform: none; }
+    85%, 100% { opacity: 0; }
+  }
   @media (prefers-reduced-motion: reduce) {
+    .ghost { animation: none; }
+    .run .verdict { animation: none; opacity: 1; }
     .qr .scan { animation: none; opacity: 0; }
     .route { animation: none; stroke-dashoffset: 0; }
     .pin { animation: none; }
