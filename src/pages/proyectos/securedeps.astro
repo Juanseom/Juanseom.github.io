@@ -5,6 +5,9 @@ import Title from '../../components/case/Title.astro';
 import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import PipelineDiagram from '../../components/securedeps/PipelineDiagram.astro';
+import DemoVideo from '../../components/DemoVideo.astro';
+import FullVideo from '../../components/FullVideo.astro';
+import BrowserWindow from '../../components/BrowserWindow.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'securedeps')!;
@@ -33,11 +36,23 @@ const docs = [
   ['Dashboard en vivo', 'https://eliza-05.github.io/SecureDeps/dashboard/'],
 ];
 
+const DEMO = '/projects/securedeps/demo';
+const GH = 'github.com/Eliza-05/SecureDeps';
+const scenes = [
+  { n: '01', file: 'escaneo', h: 530, url: GH + '/actions', title: 'Escanea en cada push.', text: 'Trivy revisa las dependencias apenas llega un cambio.', mine: true },
+  { n: '02', file: 'remediacion', h: 524, url: GH + '/actions', title: 'Corrige solo.', text: 'Sube cada paquete a su versión segura.' },
+  { n: '03', file: 'pr', h: 564, url: GH + '/pull/31', title: 'Abre el pull request.', text: 'Con los paquetes, la severidad y el CVE.' },
+  { n: '04', file: 'validacion', h: 712, url: GH + '/actions', title: 'Valida antes de aprobar.', text: 'Corre las pruebas y mide el tiempo de remediación.' },
+  { n: '05', file: 'merge', h: 448, url: GH + '/pull/31', title: 'Se fusiona.', text: 'El arreglo entra a develop.' },
+  { n: '06', file: 'dashboard', h: 640, url: 'eliza-05.github.io/SecureDeps/dashboard', title: 'Todo queda medido.', text: 'El dashboard del proyecto en GitHub Pages.' },
+];
+const rows = [[scenes[0]], [scenes[1], scenes[2]], [scenes[3], scenes[4]], [scenes[5]]];
+
 const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'María Paula Rodríguez', 'Juan Andrés Suárez'];
 ---
 
 <Base title="SecureDeps · Sebastián Ortega" description="Pipeline de CI/CD que encuentra dependencias vulnerables y abre la corrección automáticamente.">
-  <Hero project={p} logo="/projects/securedeps/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} />
+  <Hero project={p} logo="/projects/securedeps/icon.svg" meta={['Marzo – mayo 2026', 'Equipo de 4', p.role]} demo />
 
   <Problem project={p} />
 
@@ -64,19 +79,35 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'María Paula Rodrí
     </div>
   </section>
 
-  <!-- Dashboard -->
-  <section class="px-4 py-24 sm:px-6">
-    <Title title="Las métricas." text="Cada corrección queda registrada con el tiempo que tomó, desde que se detecta hasta que se valida." />
-    <figure class="frame mx-auto mt-16 max-w-4xl" data-reveal>
-      <img
-        src="/projects/securedeps/dashboard.webp"
-        alt="Dashboard de SecureDeps con las vulnerabilidades corregidas y su tiempo de remediación"
-        width="1060"
-        height="760"
-        loading="lazy"
-        class="w-full"
-      />
-    </figure>
+  <!-- Demo -->
+  <section id="demo" class="scroll-mt-20 px-4 py-24 sm:px-6">
+    <Title title="Demo." text="Un ciclo completo en el repositorio: de la vulnerabilidad al arreglo aprobado." />
+
+    <div class="mx-auto mt-16 max-w-5xl space-y-24">
+      {
+        rows.map((row) => (
+          <div class:list={['grid gap-12 lg:gap-6', row.length === 2 && 'lg:grid-cols-2']}>
+            {row.map((s) => (
+              <figure data-reveal>
+                <figcaption class="mb-6 text-center">
+                  <p class="text-xs font-medium" style={`color:${A}`}>
+                    {s.n}
+                    {s.mine && <span class="ml-2 rounded-full bg-white/8 px-2 py-0.5 text-ink-2">Mi parte</span>}
+                  </p>
+                  <p class="mt-2 text-xl font-semibold tracking-tight sm:text-3xl">{s.title}</p>
+                  <p class="mt-1 text-sm text-ink-2">{s.text}</p>
+                </figcaption>
+                <BrowserWindow url={s.url}>
+                  <DemoVideo src={`${DEMO}/${s.file}.mp4`} poster={`${DEMO}/${s.file}.webp`} width={1280} height={s.h} label={s.title} />
+                </BrowserWindow>
+              </figure>
+            ))}
+          </div>
+        ))
+      }
+    </div>
+
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={672} />
   </section>
 
   <!-- Mi aporte -->

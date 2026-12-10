@@ -1,0 +1,63 @@
+---
+/** Botón "Ver el video completo" que abre el video en grande sobre un fondo desenfocado. */
+interface Props {
+  src: string;
+  poster: string;
+  width: number;
+  height: number;
+}
+const { src, poster, width, height } = Astro.props;
+---
+
+<div class="mt-20 text-center" data-reveal>
+  <button type="button" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]" data-open-video>
+    Ver el video completo
+  </button>
+</div>
+
+<dialog class="video-dialog" data-video-dialog>
+  <div class="relative">
+    <button type="button" class="absolute -top-12 right-0 rounded-full bg-white/10 px-4 py-2 text-sm text-ink" data-close-video>
+      Cerrar
+    </button>
+    <video src={src} poster={poster} controls playsinline preload="none" width={width} height={height} class="w-full rounded-2xl"></video>
+  </div>
+</dialog>
+
+<style>
+  .video-dialog {
+    width: min(92vw, 1100px);
+    max-width: none;
+    margin: auto;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    overflow: visible;
+  }
+  .video-dialog::backdrop {
+    background: rgba(0, 0, 0, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+  }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-open-video]').forEach((btn) => {
+    const dialog = btn.parentElement?.nextElementSibling as HTMLDialogElement | null;
+    if (!dialog) return;
+    const video = dialog.querySelector('video');
+    const close = () => {
+      video?.pause();
+      dialog.close();
+    };
+    btn.addEventListener('click', () => {
+      dialog.showModal();
+      video?.play().catch(() => {});
+    });
+    dialog.querySelector('[data-close-video]')?.addEventListener('click', close);
+    dialog.addEventListener('click', (e) => {
+      if (e.target === dialog) close();
+    });
+    dialog.addEventListener('close', () => video?.pause());
+  });
+</script>

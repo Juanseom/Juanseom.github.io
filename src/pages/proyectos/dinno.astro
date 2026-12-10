@@ -6,6 +6,7 @@ import Problem from '../../components/case/Problem.astro';
 import Next from '../../components/case/Next.astro';
 import ArchitectureDiagram from '../../components/dinno/ArchitectureDiagram.astro';
 import DemoVideo from '../../components/DemoVideo.astro';
+import FullVideo from '../../components/FullVideo.astro';
 import { featured } from '../../data/projects';
 
 const p = featured.find((x) => x.slug === 'dinno')!;
@@ -157,27 +158,7 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
       }
     </div>
 
-    <div class="mt-20 text-center" data-reveal>
-      <button type="button" class="glass rounded-full px-6 py-3 text-sm transition-transform duration-300 hover:scale-[1.03]" data-open-video>
-        Ver el video completo
-      </button>
-    </div>
-
-    <dialog class="video-dialog" data-video-dialog>
-      <div class="relative">
-        <button type="button" class="absolute -top-12 right-0 rounded-full bg-white/10 px-4 py-2 text-sm text-ink" data-close-video>Cerrar</button>
-        <video
-          src={`${DEMO}/completo.mp4`}
-          poster={`${DEMO}/completo.webp`}
-          controls
-          playsinline
-          preload="none"
-          width="1280"
-          height="720"
-          class="w-full rounded-2xl"
-        ></video>
-      </div>
-    </dialog>
+    <FullVideo src={`${DEMO}/completo.mp4`} poster={`${DEMO}/completo.webp`} width={1280} height={720} />
   </section>
 
   <!-- Arquitectura -->
@@ -243,37 +224,3 @@ const team = ['Juan Sebastián Ortega', 'Elizabeth Correa', 'Jacobo Díaz', 'San
   <Next current="dinno" />
 </Base>
 
-<style>
-  .video-dialog {
-    width: min(92vw, 1100px);
-    max-width: none;
-    margin: auto;
-    padding: 0;
-    background: transparent;
-    border: 0;
-    overflow: visible;
-  }
-  .video-dialog::backdrop {
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-  }
-</style>
-
-<script>
-  const dialog = document.querySelector<HTMLDialogElement>('[data-video-dialog]');
-  const video = dialog?.querySelector('video');
-  document.querySelector('[data-open-video]')?.addEventListener('click', () => {
-    dialog?.showModal();
-    video?.play().catch(() => {});
-  });
-  const close = () => {
-    video?.pause();
-    dialog?.close();
-  };
-  dialog?.querySelector('[data-close-video]')?.addEventListener('click', close);
-  dialog?.addEventListener('click', (e) => {
-    if (e.target === dialog) close();
-  });
-  dialog?.addEventListener('close', () => video?.pause());
-</script>
