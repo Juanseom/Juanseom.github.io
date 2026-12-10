@@ -124,33 +124,23 @@ export interface MiniProject {
 
 export const others: MiniProject[] = [
   {
-    name: 'EcoTrack',
-    description: 'Huella de carbono a partir de una frase en español.',
-    url: 'https://github.com/Juanseom/ecotrack',
+    name: 'SigueTuCaso',
+    description: 'Reportas un problema de TI y sigues el caso con un código, sin cuenta.',
+    url: 'https://github.com/plag-soporte-eci/siguetucaso',
   },
   {
-    name: 'EcoTrack + EcoFlow',
-    description: 'Dashboard de emisiones y gestión de proyectos solares.',
-    url: 'https://github.com/Juanseom/project-ia-architect',
+    name: 'SIRHA',
+    description: 'Cambios de materia y grupo con prioridad y control de cupos.',
+    url: 'https://github.com/ROMANOS-SIHRA/Backend_SIRHA_Romanos_2025-2',
+  },
+  {
+    name: 'EcoTrack AI',
+    description: 'Huella de carbono de un negocio a partir de una frase, con la API de Claude.',
+    url: 'https://github.com/Juanseom/ecotrack-vibecoding',
   },
   {
     name: 'RAG con LangChain',
     description: 'Preguntas sobre documentos con Pinecone y Gemini.',
     url: 'https://github.com/Juanseom/rag-langchain-pinecone',
-  },
-  {
-    name: 'Web segura en AWS',
-    description: 'Spring Boot, HTTPS y contraseñas hasheadas.',
-    url: 'https://github.com/Juanseom/secure-webapp-architecture-aws',
-  },
-  {
-    name: 'Framework web en Java',
-    description: 'Servidor HTTP con IoC y anotaciones propias.',
-    url: 'https://github.com/Juanseom/java-ioc-web-framework',
-  },
-  {
-    name: 'Redes neuronales',
-    description: 'Laboratorio en Python.',
-    url: 'https://github.com/Juanseom/neural-networks-lab',
   },
 ];
