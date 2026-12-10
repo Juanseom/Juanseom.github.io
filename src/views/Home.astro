@@ -4,12 +4,16 @@ import Ambient from '../components/Ambient.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import { getFeatured, getOthers } from '../data/projects';
 import { getLang, useT } from '../i18n';
+import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 
 const lang = getLang(Astro.url);
 const t = useT(Astro.url);
 const others = getOthers(lang);
 const [eci, dinno, logiflow, securedeps, analyst] = getFeatured(lang);
-const CV = lang === 'en' ? '/cv/JuanSebastianOrtega-Resume.pdf' : '/cv/JuanSebastianOrtega-CV.pdf';
+const CV_FILE = lang === 'en' ? 'cv/JuanSebastianOrtega-Resume.pdf' : 'cv/JuanSebastianOrtega-CV.pdf';
+// La versión (hash del archivo) va en la URL: si el PDF cambia, el navegador no sirve la copia vieja.
+const CV = `/${CV_FILE}?v=${createHash('sha1').update(readFileSync(`public/${CV_FILE}`)).digest('hex').slice(0, 8)}`;
 const CV_NAME = lang === 'en' ? 'JuanSebastianOrtega-Resume.pdf' : 'JuanSebastianOrtega-CV.pdf';
 ---
 
